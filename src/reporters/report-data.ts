@@ -303,6 +303,7 @@ export const MODULES: ModuleDef[] = [
   { key: 'billing', order: 12, name: 'Auto Renewal & Billing', shortName: 'Auto Renewal', icon: '💳', idPrefixes: ['BILL'], pathHints: ['autorenewal'] },
   { key: 'erp', order: 13, name: 'ERP Fail', shortName: 'ERP Fail', icon: '⚠️', idPrefixes: ['ERP'], pathHints: ['erp-fail'] },
   { key: 'smoke', order: 14, name: 'Smoke Test', shortName: 'Smoke', icon: '💨', idPrefixes: ['SMOKE'], pathHints: ['smoke'] },
+  { key: 'plan-management', order: 16, name: 'Plan Management', shortName: 'Plan Management', icon: '🗂️', idPrefixes: ['PLAN'], pathHints: ['plan-management'] },
   { key: 'upgrade-plan', order: 17, name: 'Upgrade Plan', shortName: 'Upgrade Plan', icon: '⬆️', idPrefixes: ['UPGRADE'], pathHints: ['upgrade-plan'] },
 ];
 
@@ -758,7 +759,7 @@ function rawCaseFromJson(spec: JSONReportSpec, test: JSONReportTest): RawCase {
 // ---------------------------------------------------------------------------
 
 // Login steps that save a session for the suites (sif-setup: the Testing organization user of the SIF suite)
-const SETUP_PROJECTS = new Set(['setup', 'sif-setup']);
+const SETUP_PROJECTS = new Set(['setup', 'sif-setup', 'plan-management-setup', 'plan-management-teardown']);
 
 function skipReasonOf(raw: RawCase): string {
   const ann = raw.annotations.find((a) => a.type === 'skip' || a.type === 'fixme' || a.type === 'fail');

@@ -157,5 +157,30 @@ export default defineConfig({
         storageState: Config.adminStorageState,
       },
     },
+    {
+      // Plan Management (Settings > Plan Management) as the Super Admin. It changes the shared, predefined plans:
+      // plan-management-setup records them first, the last case and plan-management-teardown put them back.
+      name: 'plan-management-setup',
+      dependencies: ['setup'],
+      testMatch: /plan-management[/\\]plan-management\.setup\.ts/,
+      teardown: 'plan-management-teardown',
+    },
+    {
+      name: 'plan-management-teardown',
+      testMatch: /plan-management[/\\]plan-management\.teardown\.ts/,
+    },
+    {
+      name: 'plan-management',
+      dependencies: ['setup', 'plan-management-setup'],
+      testMatch: [/plan-management[/\\][^/\\]+\.spec\.ts/],
+      use: {
+        ...devices['Desktop Chrome'],
+        channel: process.env.BROWSER_CHANNEL || undefined,
+        storageState: Config.adminStorageState,
+        viewport: { width: 1600, height: 900 },
+        // recorded for every case; the report shows it for the cases annotated 'video' (and for failures)
+        video: { mode: 'on', size: { width: 1600, height: 900 } },
+      },
+    },
   ],
 });

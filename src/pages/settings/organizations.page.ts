@@ -117,8 +117,16 @@ export class CreateOrganizationDialog {
     }
     if (org.directEstimateCreation !== undefined) await this.setSwitch(this.directEstimateSwitch, org.directEstimateCreation);
     if (org.lifelineTracking !== undefined) await this.setSwitch(this.lifelineTrackingSwitch, org.lifelineTracking);
-    await this.selectPeriod(org.period ?? 'Monthly');
+    // Nov 2026 dialog: no period select up front; choosing a paid plan shows "Subscription period *" Monthly / Yearly
+    // radios (required: Create Organization stays disabled until one is chosen)
+    if (await this.periodSelect.isVisible().catch(() => false)) await this.selectPeriod(org.period ?? 'Monthly');
     await this.selectPlan(org.plan ?? 'Free Trial');
+    const period = org.period ?? 'Monthly';
+    const radio = this.root.getByRole('radio').and(this.root.locator(`[value="${period.toLowerCase()}"]`));
+    if (await radio.isVisible({ timeout: 2000 }).catch(() => false)) {
+      await radio.click();
+      await expect(radio).toHaveAttribute('aria-checked', 'true');
+    }
   }
 
   /** Clicks Create Organization; resolves with the new orgId taken from the API response */

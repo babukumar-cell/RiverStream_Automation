@@ -1,0 +1,362 @@
+{
+  "TC_PLAN_001": {
+    "tcId": "TC_PLAN_001",
+    "module": "Plan Management",
+    "description": "Verify the Super Admin opens Plan Management from the Settings menu",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Click Settings in the sidebar.\n2. Click Plan Management.",
+    "testData": "Super Admin: admin@riverstonetech.com",
+    "expectedResult": "The Plan Management page (/settings/plans) opens with the heading \"Plan Management\" and \"Manage usage limits, retention and benefits for your predefined plans.\""
+  },
+  "TC_PLAN_002": {
+    "tcId": "TC_PLAN_002",
+    "module": "Plan Management",
+    "description": "Verify an Admin user does not see Plan Management in the Settings menu",
+    "preconditions": "Admin user (PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD in .env); the suite works on the current paid plan of the Admin user (read from the sidebar before the run).",
+    "steps": "1. Sign in as the Admin user.\n2. Click Settings in the sidebar.",
+    "testData": "Admin user (.env)",
+    "expectedResult": "Settings shows General and Billing only; Plan Management and Organizations are not listed."
+  },
+  "TC_PLAN_003": {
+    "tcId": "TC_PLAN_003",
+    "module": "Plan Management",
+    "description": "Verify an Admin user cannot open the Plan Management URL",
+    "preconditions": "Admin user (PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD in .env); the suite works on the current paid plan of the Admin user (read from the sidebar before the run).",
+    "steps": "1. Sign in as the Admin user.\n2. Open /settings/plans in the address bar.",
+    "testData": "URL: /settings/plans",
+    "expectedResult": "The app redirects away from /settings/plans; the Plan Management page is not shown."
+  },
+  "TC_PLAN_004": {
+    "tcId": "TC_PLAN_004",
+    "module": "Plan Management",
+    "description": "Verify the four predefined plans are listed in order",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.",
+    "testData": "Super Admin: admin@riverstonetech.com",
+    "expectedResult": "Free Trial, Starter, Growth and Pro cards are shown in this order under \"Available plans\" with \"4 predefined plans\"."
+  },
+  "TC_PLAN_005": {
+    "tcId": "TC_PLAN_005",
+    "module": "Plan Management",
+    "description": "Verify the summary counts (Archived plans, Available plans, Paid plans, Active organizations)",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Compare the counts with the plans.",
+    "testData": "API: GET listAllPlans",
+    "expectedResult": "Archived plans (0); Available plans = number of plans not archived (4); Paid plans = available plans with a price (3); Active organizations = sum of the active organizations of the available plans."
+  },
+  "TC_PLAN_006": {
+    "tcId": "TC_PLAN_006",
+    "module": "Plan Management",
+    "description": "Verify each plan card shows its active organizations and the counts add up",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Read \"N active organizations\" on each card.\n3. Open Settings > Organizations and count the organizations per plan.",
+    "testData": "API: listAllPlans, superAdminListOrganizations",
+    "expectedResult": "Each card shows the active organizations of the plan (\"1 active organization\" / \"N active organizations\"); the cards add up to Active organizations; no card shows more organizations than the Organizations list has on that plan."
+  },
+  "TC_PLAN_007": {
+    "tcId": "TC_PLAN_007",
+    "module": "Plan Management",
+    "description": "Verify each plan card shows price, billing period, inheritance, generated usage labels and benefits",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Check every card.",
+    "testData": "Plans: Free Trial, Starter, Growth, Pro",
+    "expectedResult": "Free Trial: \"$0 for N days\", \"Free Trial:\", \"1 User\", \"30 Documents\", its benefits. Paid plans: \"$price / month\", \"Everything in <lower plan>, plus:\", \"N Users\", \"N Documents /month\", \"N Days Document History Retention\" and their benefits; \"Updated <date>\" or \"Not edited yet\"; Edit plan."
+  },
+  "TC_PLAN_008": {
+    "tcId": "TC_PLAN_008",
+    "module": "Plan Management",
+    "description": "Verify plans cannot be created or deleted and Free Trial cannot be archived",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Look for create / delete actions.\n3. Open Edit plan on Growth.",
+    "testData": "Super Admin: admin@riverstonetech.com",
+    "expectedResult": "No Add / Create / New plan button and no Delete button on the list or on Edit plan; Free Trial has no Archive button; Starter, Growth and Pro have one. Edit plan offers only Back to Plan Management, Reset, Save changes and Add benefit."
+  },
+  "TC_PLAN_009": {
+    "tcId": "TC_PLAN_009",
+    "module": "Plan Management",
+    "description": "Verify Edit plan shows plan name, Plan ID, price, billing period and description read-only",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Click Edit plan on the card of the plan of the Admin user.",
+    "testData": "Plan: the plan of the Admin user (e.g. Growth)",
+    "expectedResult": "The page /settings/plans/<Plan ID> shows \"Edit Growth\"; Plan details show Plan name Growth, the Plan ID, \"$449 / month\", \"Monthly (yearly billing at the standard discount)\" and the description as text (no input), with \"Pricing can't be changed here.\""
+  },
+  "TC_PLAN_010": {
+    "tcId": "TC_PLAN_010",
+    "module": "Plan Management",
+    "description": "Verify usage limits and retention are editable with their rules; Reset and Save wait for a change",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Click Edit plan on the card of the plan of the Admin user.\n3. Change Maximum users.\n4. Click Reset.",
+    "testData": "Plan: the plan of the Admin user (e.g. Growth)",
+    "expectedResult": "Maximum users, Documents per month, Document history retention and Grace period show the plan values and can be edited; hints \"Yearly billing gets 12x this allowance.\", \"1 to 120 days.\", \"Retention + grace can be at most 149 days.\"; Reset and Save changes are disabled until a value changes and enabled after."
+  },
+  "TC_PLAN_011": {
+    "tcId": "TC_PLAN_011",
+    "module": "Plan Management",
+    "description": "Verify Edit plan tells how many organizations are on the plan and that they change at their renewal",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Click Edit plan on the card of the plan of the Admin user.",
+    "testData": "Plan: the plan of the Admin user (e.g. Growth)",
+    "expectedResult": "The notice reads \"N organization(s) are on this plan. Saving changes doesn't change their current subscription: the changes apply from their next renewal, and they'll see an \"updated features\" notice on their Billing page.\" (N = the active organizations of Growth)."
+  },
+  "TC_PLAN_012": {
+    "tcId": "TC_PLAN_012",
+    "module": "Plan Management",
+    "description": "Verify usage labels are generated from the limits and cannot be edited",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Click Edit plan on the card of the plan of the Admin user.\n3. Set Maximum users 1, Documents 1234, Retention 45.\n4. Set Maximum users 12.\n5. Click Reset.",
+    "testData": "Users 1 / 12, Documents 1234, Retention 45",
+    "expectedResult": "Plan benefits show \"1 User\", \"1,234 Documents /month\", \"45 Days Document History Retention\", then \"12 Users\"; the generated labels are text (not inputs); Reset brings the plan labels back."
+  },
+  "TC_PLAN_013": {
+    "tcId": "TC_PLAN_013",
+    "module": "Plan Management",
+    "description": "Verify the live preview follows the changes while name, price and inheritance stay fixed",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Click Edit plan on the card of the plan of the Admin user.\n3. Change Maximum users, Documents per month and Retention.",
+    "testData": "Growth: users +2, documents +50, retention +15",
+    "expectedResult": "The Live preview card shows the new usage labels at once; name Growth, $449 / month, \"Everything in Starter, plus:\" and the description do not change."
+  },
+  "TC_PLAN_014": {
+    "tcId": "TC_PLAN_014",
+    "module": "Plan Management",
+    "description": "Verify benefits can be added, edited and removed (80 characters at most)",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Click Edit plan on the card of the plan of the Admin user.\n3. Click Add benefit and type a benefit.\n4. Change its text.\n5. Type 90 characters.\n6. Remove the benefit.",
+    "testData": "Benefit: \"Dedicated onboarding (automation <run>)\"",
+    "expectedResult": "The new \"Benefit N\" input appears and the preview shows the benefit; the edited text replaces it in the preview; the input keeps at most 80 characters; Remove takes it off the form and the preview and Save is disabled again."
+  },
+  "TC_PLAN_015": {
+    "tcId": "TC_PLAN_015",
+    "module": "Plan Management",
+    "description": "Verify Reset discards every unsaved change",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Click Edit plan on the card of the plan of the Admin user.\n3. Change every limit and add a benefit.\n4. Click Reset.",
+    "testData": "Growth: users, documents, retention, grace, benefit",
+    "expectedResult": "All fields and benefits are back to the saved values; Reset and Save changes are disabled; the preview shows the saved plan."
+  },
+  "TC_PLAN_016": {
+    "tcId": "TC_PLAN_016",
+    "module": "Plan Management",
+    "description": "Verify leaving Edit plan without saving keeps the plan unchanged",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Click Edit plan on the card of the plan of the Admin user.\n3. Change Maximum users and add a benefit.\n4. Click Back to Plan Management.\n5. Open Edit plan again.",
+    "testData": "Plan: the plan of the Admin user (e.g. Growth)",
+    "expectedResult": "The list opens; the Growth card and the API values are unchanged; Edit plan shows the saved values and benefits."
+  },
+  "TC_PLAN_017": {
+    "tcId": "TC_PLAN_017",
+    "module": "Plan Management",
+    "description": "Verify Maximum users rejects 0, a negative, an empty and a too large value",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Click Edit plan on the card of the plan of the Admin user.\n3. Enter each value and click Save changes.\n4. Click Reset.",
+    "testData": "Maximum users: 0, -1, empty, 10001 (max 10000)",
+    "expectedResult": "Each value is not saved and the page tells the user it is not valid (error message / field marked invalid / Save disabled)."
+  },
+  "TC_PLAN_018": {
+    "tcId": "TC_PLAN_018",
+    "module": "Plan Management",
+    "description": "Verify Documents per month rejects 0, an empty and a too large value",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Click Edit plan on the card of the plan of the Admin user.\n3. Enter each value and click Save changes.\n4. Click Reset.",
+    "testData": "Documents per month: 0, empty, 1000001 (max 1000000)",
+    "expectedResult": "Each value is not saved and the page tells the user it is not valid."
+  },
+  "TC_PLAN_019": {
+    "tcId": "TC_PLAN_019",
+    "module": "Plan Management",
+    "description": "Verify retention rejects 0 / 121 / empty and the grace period rejects -1 and a total over 149 days",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Click Edit plan on the card of the plan of the Admin user.\n3. Enter each value and click Save changes.\n4. Click Reset.",
+    "testData": "Retention: 0, 121, empty; Grace: -1; Retention 120 + Grace 30 = 150",
+    "expectedResult": "Each value is not saved and the page tells the user it is not valid."
+  },
+  "TC_PLAN_020": {
+    "tcId": "TC_PLAN_020",
+    "module": "Plan Management",
+    "description": "Verify Free Trial usage labels have no \"/month\" and no retention label",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Click Edit plan on Free Trial.\n3. Change Maximum users and Documents.\n4. Click Reset.",
+    "testData": "Plan: Free Trial",
+    "expectedResult": "Plan benefits show \"N User(s)\" and \"N Documents\" only (no \"/month\", no retention label), also after the change; the preview shows \"Free Trial:\"; nothing is saved."
+  },
+  "TC_PLAN_021": {
+    "tcId": "TC_PLAN_021",
+    "module": "Plan Management",
+    "description": "Verify saving the plan of the Admin user updates its card with the generated labels, the benefit and the date",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Note the limits of the organizations on Growth (Organizations > details).\n2. Open Settings > Plan Management.\n3. Click Edit plan on the card of the plan of the Admin user.\n4. Change users, documents, retention and grace and add a benefit.\n5. Click Save changes.",
+    "testData": "plan of the Admin user: users +2, documents +50, retention +15 (or -15), grace 20, benefit \"Dedicated onboarding (automation <run>)\"",
+    "expectedResult": "The plan is saved; the Growth card shows the new usage labels, the benefit and \"Updated <today>\"; the API returns the new values; Free Trial, Starter and Pro are unchanged."
+  },
+  "TC_PLAN_022": {
+    "tcId": "TC_PLAN_022",
+    "module": "Plan Management",
+    "description": "Verify the saved values are kept when Edit plan is opened again",
+    "preconditions": "TC_PLAN_021 saved the plan.",
+    "steps": "1. Open Settings > Plan Management.\n2. Click Edit plan on the card of the plan of the Admin user.",
+    "testData": "Plan: the plan of the Admin user (e.g. Growth)",
+    "expectedResult": "Edit plan shows the saved users, documents, retention, grace and benefit; Save changes is disabled."
+  },
+  "TC_PLAN_023": {
+    "tcId": "TC_PLAN_023",
+    "module": "Plan Management",
+    "description": "Verify Create Organization offers the saved plan features",
+    "preconditions": "TC_PLAN_021 saved the plan.",
+    "steps": "1. Open Settings > Organizations.\n2. Click Add Organization.\n3. Check the plan cards.",
+    "testData": "Plan: the plan of the Admin user (e.g. Growth)",
+    "expectedResult": "The Growth card of the Create Organization dialog shows the new usage labels and the benefit; the other plans are as on Plan Management."
+  },
+  "TC_PLAN_024": {
+    "tcId": "TC_PLAN_024",
+    "module": "Plan Management",
+    "description": "Verify organizations already on the edited plan keep their current limits",
+    "preconditions": "TC_PLAN_021 saved the plan.",
+    "steps": "1. Open the details of each organization on Growth.\n2. Compare Plan, Document Limit, User Limit and Document Retention with the values before the save.",
+    "testData": "Organizations on Growth",
+    "expectedResult": "Plan, Document Limit, User Limit and Document Retention are unchanged (the new values apply from the next renewal)."
+  },
+  "TC_PLAN_025": {
+    "tcId": "TC_PLAN_025",
+    "module": "Plan Management",
+    "description": "Verify the Admin user sees the new features and the \"updated features\" notice",
+    "preconditions": "TC_PLAN_021 saved the plan. Admin user (PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD in .env); the suite works on the current paid plan of the Admin user (read from the sidebar before the run).",
+    "steps": "1. Sign in as the Admin user.\n2. Open Settings > Billing.",
+    "testData": "Admin user (.env)",
+    "expectedResult": "The sidebar still shows \"Growth Plan\"; the Growth card on Billing shows the new usage labels and the benefit; an \"updated features\" notice is shown."
+  },
+  "TC_PLAN_026": {
+    "tcId": "TC_PLAN_026",
+    "module": "Plan Management",
+    "description": "Verify organization-specific plans are not assigned from Plan Management",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Click Edit plan on the card of the plan of the Admin user.\n3. Open the details of an organization.",
+    "testData": "Organization on Growth",
+    "expectedResult": "Edit plan has no organization selection (it changes the predefined plan for everyone); the organization details page shows the organization's own plan and limits in Subscription."
+  },
+  "TC_PLAN_027": {
+    "tcId": "TC_PLAN_027",
+    "module": "Plan Management",
+    "description": "Verify a new organization on the edited plan gets the saved limits and the counts go up by one",
+    "preconditions": "TC_PLAN_021 saved the plan.",
+    "steps": "1. Open Settings > Organizations > Add Organization.\n2. Enter name and domain, select the plan and Monthly.\n3. Click Create Organization.\n4. Open its details.\n5. Open Plan Management.",
+    "testData": "Organization: PlanMgmt_<run>, planmgmt<run>.com, the plan of the Admin user (Monthly)",
+    "expectedResult": "The organization is created on Growth with the saved Document Limit, User Limit and Document Retention; the Growth card shows one more active organization and Active organizations goes up by one."
+  },
+  "TC_PLAN_028": {
+    "tcId": "TC_PLAN_028",
+    "module": "Plan Management",
+    "description": "Verify deleting the new organization brings the counts back",
+    "preconditions": "TC_PLAN_027 created the organization.",
+    "steps": "1. Open Settings > Organizations.\n2. Delete PlanMgmt_<run>.\n3. Open Plan Management.",
+    "testData": "Organization: PlanMgmt_<run>",
+    "expectedResult": "The organization is deleted; the Growth card and Active organizations are back to the counts before TC_PLAN_027."
+  },
+  "TC_PLAN_029": {
+    "tcId": "TC_PLAN_029",
+    "module": "Plan Management",
+    "description": "Verify Archive asks for confirmation and Cancel keeps the plan",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Click the Archive icon of Pro.\n3. Read the dialog.\n4. Click Cancel.",
+    "testData": "The second archived plan",
+    "expectedResult": "The dialog \"Archive Pro?\" says Pro will be hidden from Billing, new organizations and upgrades, can't be bought or renewed, and that the N organizations on it keep their benefits until their subscription ends; Cancel closes it and Pro stays available with the same counts."
+  },
+  "TC_PLAN_030": {
+    "tcId": "TC_PLAN_030",
+    "module": "Plan Management",
+    "description": "Verify archiving the plan of the Admin user moves it to Archived plans and updates the counts",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Archive the plan of the Admin user (Archive plan).\n3. Check the counts.\n4. Click Archived plans (1).",
+    "testData": "Plan: the plan of the Admin user (e.g. Growth)",
+    "expectedResult": "Growth is no longer on the list; Archived plans (1); Available plans 3; Paid plans 2; Active organizations = the available plans' organizations. The Archived Plans view shows \"1 archived plan\" with Growth and Unarchive."
+  },
+  "TC_PLAN_031": {
+    "tcId": "TC_PLAN_031",
+    "module": "Plan Management",
+    "description": "Verify an archived plan is not offered to a new organization",
+    "preconditions": "TC_PLAN_030 archived the plan of the Admin user.",
+    "steps": "1. Open Settings > Organizations.\n2. Click Add Organization.",
+    "testData": "The plan of the Admin user (archived)",
+    "expectedResult": "The Create Organization dialog offers Free Trial, Starter and Pro only; Growth is not shown."
+  },
+  "TC_PLAN_032": {
+    "tcId": "TC_PLAN_032",
+    "module": "Plan Management",
+    "description": "Verify organizations already on the archived plan keep it",
+    "preconditions": "TC_PLAN_030 archived the plan of the Admin user. Admin user (PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD in .env); the suite works on the current paid plan of the Admin user (read from the sidebar before the run).",
+    "steps": "1. Open the details of the organizations on Growth.\n2. Sign in as the Admin user.\n3. Open Settings > Billing.",
+    "testData": "The plan of the Admin user (archived)",
+    "expectedResult": "The organizations keep Plan Growth and their limits; the Admin's sidebar still shows \"Growth Plan\"; Billing does not offer Growth (no Get Started on Growth)."
+  },
+  "TC_PLAN_033": {
+    "tcId": "TC_PLAN_033",
+    "module": "Plan Management",
+    "description": "Verify archiving a second paid plan: both are archived and the counts follow",
+    "preconditions": "TC_PLAN_030 archived the plan of the Admin user.",
+    "steps": "1. Open Settings > Plan Management.\n2. Archive the second paid plan.\n3. Check the counts.\n4. Open Add Organization.\n5. Open Archived plans (2).",
+    "testData": "The plan of the Admin user + Pro (Growth when the Admin is on Pro)",
+    "expectedResult": "Archived plans (2); Available plans 2; Paid plans 1; only Free Trial and Starter are listed and offered in Create Organization; the Archived Plans view shows \"2 archived plans\" with Growth and Pro."
+  },
+  "TC_PLAN_034": {
+    "tcId": "TC_PLAN_034",
+    "module": "Plan Management",
+    "description": "Verify unarchiving the first plan offers it again and updates the counts",
+    "preconditions": "TC_PLAN_030 archived the plan of the Admin user.",
+    "steps": "1. Open Archived plans.\n2. Click Unarchive on the first plan.\n3. Check the list and Add Organization.",
+    "testData": "Plan: the plan of the Admin user (e.g. Growth)",
+    "expectedResult": "Archived plans (1); Growth is back on the list in its place and in the Create Organization dialog; the counts match the plans."
+  },
+  "TC_PLAN_035": {
+    "tcId": "TC_PLAN_035",
+    "module": "Plan Management",
+    "description": "Verify unarchiving the second plan brings every plan and count back",
+    "preconditions": "TC_PLAN_033 archived the second plan.",
+    "steps": "1. Open Archived plans.\n2. Click Unarchive on the second plan.\n3. Check the counts, Archived plans and Add Organization.",
+    "testData": "The second archived plan",
+    "expectedResult": "Archived plans (0) with \"0 archived plans\" / \"No archived plans.\"; the four plans are listed in order with the organization counts from before the run; Create Organization offers all four plans."
+  },
+  "TC_PLAN_036": {
+    "tcId": "TC_PLAN_036",
+    "module": "Plan Management",
+    "description": "Verify every plan is reset to its default values",
+    "preconditions": "The plans were recorded before the run.",
+    "steps": "1. For each changed plan: open Edit plan, enter the default users, documents, retention, grace and benefits, Save changes.\n2. Unarchive any archived plan.\n3. Open Edit plan on Growth and the list.",
+    "testData": "Defaults recorded before the run",
+    "expectedResult": "Every plan has its default limits, retention, grace and benefits and none is archived; Edit plan on Growth shows the defaults; the cards and counts are as before the run."
+  },
+  "TC_PLAN_037": {
+    "tcId": "TC_PLAN_037",
+    "module": "Plan Management",
+    "description": "Verify Reset and Save changes are disabled when Edit plan opens, for every plan",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Click Edit plan on each plan (Free Trial, Starter, Growth, Pro) without changing anything.",
+    "testData": "Plans: Free Trial, Starter, Growth, Pro",
+    "expectedResult": "On every Edit plan page Reset and Save changes are disabled until something is changed."
+  },
+  "TC_PLAN_038": {
+    "tcId": "TC_PLAN_038",
+    "module": "Plan Management",
+    "description": "Verify changing any usage limit or retention value enables Reset and Save changes",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Click Edit plan on the card of the plan of the Admin user.\n3. Change Maximum users; check the buttons; click Reset.\n4. Repeat for Documents per month, Document history retention and Grace period.",
+    "testData": "Each field changed by 1",
+    "expectedResult": "After each change Reset and Save changes are enabled; after Reset both are disabled again."
+  },
+  "TC_PLAN_039": {
+    "tcId": "TC_PLAN_039",
+    "module": "Plan Management",
+    "description": "Verify adding, editing or removing a benefit enables Reset and Save changes",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Click Edit plan on Free Trial.\n3. Click Add benefit and type a benefit; check the buttons; click Reset.\n4. Edit the text of \"Intelligent Document Processing\"; check; Reset.\n5. Remove \"Intelligent Document Processing\"; check; Reset.",
+    "testData": "Benefit: \"Dedicated onboarding (automation <run>)\"; existing: \"Intelligent Document Processing\"",
+    "expectedResult": "After each benefit change Reset and Save changes are enabled; after Reset both are disabled and the benefits are as saved."
+  },
+  "TC_PLAN_040": {
+    "tcId": "TC_PLAN_040",
+    "module": "Plan Management",
+    "description": "Verify clicking into fields or typing the same value back does not enable Reset and Save changes",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management.\n2. Click Edit plan on the card of the plan of the Admin user.\n3. Click into each field without typing.\n4. Type the saved Maximum users value again.\n5. Change Maximum users, then type the saved value back (no Reset).",
+    "testData": "Maximum users: saved value, saved value + 1",
+    "expectedResult": "Reset and Save changes stay disabled after clicking or retyping the saved value, and are disabled again when the changed value is typed back to the saved one."
+  }
+}
