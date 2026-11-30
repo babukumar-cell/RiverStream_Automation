@@ -1,0 +1,299 @@
+{
+  "TC_POACK_ANALYTICS_001": {
+    "tcId": "TC_POACK_ANALYTICS_001",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Analytics page opens from the sidebar with its default filters",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Click Analytics in the sidebar.",
+    "testData": "Super Admin: admin@riverstonetech.com",
+    "expectedResult": "The \"Performance Analytics\" page opens with Organization: All Organizations, Last 7 Days and Manufacturer, the three KPI cards and four charts."
+  },
+  "TC_POACK_ANALYTICS_002": {
+    "tcId": "TC_POACK_ANALYTICS_002",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Organization filter lists every organization and can be searched",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Analytics.\n2. Click the Organization filter.\n3. Type \"river\" in the search box.",
+    "testData": "Search: river",
+    "expectedResult": "All Organizations and every organization are listed; the search shows only the matching organizations."
+  },
+  "TC_POACK_ANALYTICS_003": {
+    "tcId": "TC_POACK_ANALYTICS_003",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the period filter offers Custom Range and the last 7, 30 and 90 days",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Analytics.\n2. Click the period filter.",
+    "testData": "",
+    "expectedResult": "Custom Range, Last 7 Days, Last 30 Days and Last 90 Days are offered; Last 7 Days is selected."
+  },
+  "TC_POACK_ANALYTICS_004": {
+    "tcId": "TC_POACK_ANALYTICS_004",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the view filter switches between Performance Analytics (Manufacturer) and PO-ACK Analytics (Dealer)",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Analytics.\n2. Select Dealer.\n3. Select Manufacturer.",
+    "testData": "",
+    "expectedResult": "Dealer shows \"PO-ACK Analytics\" with its KPI cards and sections; Manufacturer shows \"Performance Analytics\" again."
+  },
+  "TC_POACK_ANALYTICS_005": {
+    "tcId": "TC_POACK_ANALYTICS_005",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the KPI cards show the average processing time, AI confidence and processing rate",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Analytics (Manufacturer, Last 7 Days).\n2. Check the KPI cards.",
+    "testData": "",
+    "expectedResult": "Avg Processing Time, AI Confidence (Target 95%, \"On target\" when at or above it) and Processing Rate show the values of the period."
+  },
+  "TC_POACK_ANALYTICS_006": {
+    "tcId": "TC_POACK_ANALYTICS_006",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Processing Volume chart shows the documents processed per day with its trend",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Analytics.\n2. Hover each point of Processing Volume.",
+    "testData": "",
+    "expectedResult": "One point per day of the last 7 days (ending today) with its document count; the trend badge shows the change."
+  },
+  "TC_POACK_ANALYTICS_007": {
+    "tcId": "TC_POACK_ANALYTICS_007",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Accuracy After Review chart shows the weekly accuracy with its trend",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Analytics.\n2. Hover each point of Accuracy After Review.",
+    "testData": "",
+    "expectedResult": "Weeks 1-4 are shown with the accuracy of the weeks with reviewed documents, and the trend badge."
+  },
+  "TC_POACK_ANALYTICS_008": {
+    "tcId": "TC_POACK_ANALYTICS_008",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Processing Time Distribution chart shows the documents by processing time",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Analytics.\n2. Hover each bar of Processing Time Distribution.",
+    "testData": "",
+    "expectedResult": "The bands < 1 min, 1-5 min and > 5 min show their document counts."
+  },
+  "TC_POACK_ANALYTICS_009": {
+    "tcId": "TC_POACK_ANALYTICS_009",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Document Types chart shows each document type of the period",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Analytics.\n2. Check the Document Types donut and legend.",
+    "testData": "",
+    "expectedResult": "Each document type of the period is in the legend; together they account for all documents of the period."
+  },
+  "TC_POACK_ANALYTICS_010": {
+    "tcId": "TC_POACK_ANALYTICS_010",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Last 30 Days period shows weekly data",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Analytics.\n2. Select Last 30 Days.",
+    "testData": "",
+    "expectedResult": "Processing Volume shows Week 1-4; the KPI cards show the last 30 days."
+  },
+  "TC_POACK_ANALYTICS_011": {
+    "tcId": "TC_POACK_ANALYTICS_011",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Last 90 Days period shows monthly data in time order",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Analytics.\n2. Select Last 90 Days.",
+    "testData": "",
+    "expectedResult": "Processing Volume shows three 30-day periods, oldest first, with their counts."
+  },
+  "TC_POACK_ANALYTICS_012": {
+    "tcId": "TC_POACK_ANALYTICS_012",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Custom Range period shows the data between the From and To dates",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Analytics.\n2. Select Custom Range.\n3. Enter From and To dates.",
+    "testData": "From: today - 25 days; To: today - 5 days",
+    "expectedResult": "From / To accept no future date; the KPI cards and charts show the selected dates; the chart starts at the From date."
+  },
+  "TC_POACK_ANALYTICS_013": {
+    "tcId": "TC_POACK_ANALYTICS_013",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Organization filter shows the data of the selected organization only",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Analytics.\n2. Select the organization Riverstonetech.",
+    "testData": "Organization: Riverstonetech",
+    "expectedResult": "The KPI cards and charts show the data of Riverstonetech only."
+  },
+  "TC_POACK_ANALYTICS_014": {
+    "tcId": "TC_POACK_ANALYTICS_014",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Performance Analytics view when there are no documents in the period",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Analytics.\n2. Select Custom Range 01/01/2025 - 01/31/2025.",
+    "testData": "Custom Range: 2025-01-01 to 2025-01-31",
+    "expectedResult": "KPI cards show 0s, 0% (no \"On target\") and 0.0%; no bars; Document Types shows \"No documents in this period\"."
+  },
+  "TC_POACK_ANALYTICS_015": {
+    "tcId": "TC_POACK_ANALYTICS_015",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the PO-ACK Analytics KPI cards",
+    "preconditions": "Logged in as Super Admin; Analytics page, Dealer view (PO-ACK Analytics), Last 90 Days.",
+    "steps": "1. Check Value at Risk, Open Discrepancies, Awaiting ACK and POs Received.",
+    "testData": "",
+    "expectedResult": "Value at Risk ($ unreviewed / reviewed), Open Discrepancies, Awaiting ACK (\"N waiting over 20 days\") and POs Received (\"Across N projects\") show the period data."
+  },
+  "TC_POACK_ANALYTICS_016": {
+    "tcId": "TC_POACK_ANALYTICS_016",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Value at Risk section splits the variance into over-charged and under-charged",
+    "preconditions": "Logged in as Super Admin; Analytics page, Dealer view (PO-ACK Analytics), Last 90 Days.",
+    "steps": "1. Check the Value at Risk section.",
+    "testData": "",
+    "expectedResult": "The total, \"Across N POs\", and the over-charged / under-charged amounts (adding up to the total) are shown."
+  },
+  "TC_POACK_ANALYTICS_017": {
+    "tcId": "TC_POACK_ANALYTICS_017",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Reconciliation Funnel shows PO Received, ACK Received, Matched and Reviewed with their share of POs received",
+    "preconditions": "Logged in as Super Admin; Analytics page, Dealer view (PO-ACK Analytics), Last 90 Days.",
+    "steps": "1. Check the Reconciliation Funnel.",
+    "testData": "",
+    "expectedResult": "The four stages are shown in order with their counts and % of POs received; no stage exceeds the previous one."
+  },
+  "TC_POACK_ANALYTICS_018": {
+    "tcId": "TC_POACK_ANALYTICS_018",
+    "module": "PO-ACK Analytics",
+    "description": "Verify Discrepancy Types shows the POs per type of difference, largest first",
+    "preconditions": "Logged in as Super Admin; Analytics page, Dealer view (PO-ACK Analytics), Last 90 Days.",
+    "steps": "1. Check Discrepancy Types.",
+    "testData": "",
+    "expectedResult": "Each type (Address change, Extra line in ACK, Description change, ...) shows its PO count, sorted from largest."
+  },
+  "TC_POACK_ANALYTICS_019": {
+    "tcId": "TC_POACK_ANALYTICS_019",
+    "module": "PO-ACK Analytics",
+    "description": "Verify Processing Volume shows the POs and ACKs received per day or per week",
+    "preconditions": "Logged in as Super Admin; Analytics page, Dealer view (PO-ACK Analytics), Last 90 Days.",
+    "steps": "1. Check Processing Volume (Last 90 Days).\n2. Select Last 30 Days.",
+    "testData": "",
+    "expectedResult": "Last 90 Days: \"Documents received per week\"; Last 30 Days: \"Documents received per day\" up to today; legend POs and ACKs."
+  },
+  "TC_POACK_ANALYTICS_020": {
+    "tcId": "TC_POACK_ANALYTICS_020",
+    "module": "PO-ACK Analytics",
+    "description": "Verify Awaiting ACK – Aging groups the POs without an ACK by days waiting, as of today",
+    "preconditions": "Logged in as Super Admin; Analytics page, Dealer view (PO-ACK Analytics), Last 90 Days.",
+    "steps": "1. Check Awaiting ACK – Aging.\n2. Select Last 7 Days.",
+    "testData": "",
+    "expectedResult": "Buckets 0-1, 2-5, 6-20 and 21+ days add up to the Awaiting ACK card; the aging does not change with the period."
+  },
+  "TC_POACK_ANALYTICS_021": {
+    "tcId": "TC_POACK_ANALYTICS_021",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Organization filter of PO-ACK Analytics lists the organizations with recon projects",
+    "preconditions": "Logged in as Super Admin; Analytics page, Dealer view (PO-ACK Analytics), Last 90 Days.",
+    "steps": "1. Click the Organization filter.\n2. Select Riverstonetech.",
+    "testData": "Organization: Riverstonetech",
+    "expectedResult": "Only organizations with recon projects are listed; the data and project count of the selected organization are shown."
+  },
+  "TC_POACK_ANALYTICS_022": {
+    "tcId": "TC_POACK_ANALYTICS_022",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Custom Range period of PO-ACK Analytics",
+    "preconditions": "Logged in as Super Admin; Analytics page, Dealer view (PO-ACK Analytics), Last 90 Days.",
+    "steps": "1. Select Custom Range.\n2. Enter From and To dates.",
+    "testData": "From: today - 40 days; To: today - 10 days",
+    "expectedResult": "The data covers exactly the From - To dates."
+  },
+  "TC_POACK_ANALYTICS_023": {
+    "tcId": "TC_POACK_ANALYTICS_023",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the PO-ACK Analytics empty states when there is no data in the period",
+    "preconditions": "Logged in as Super Admin; Analytics page, Dealer view (PO-ACK Analytics), Last 90 Days.",
+    "steps": "1. Select Custom Range 01/01/2025 - 01/31/2025.",
+    "testData": "Custom Range: 2025-01-01 to 2025-01-31",
+    "expectedResult": "Value at Risk, Reconciliation Funnel, Discrepancy Types and Processing Volume show their \"No ... in this period.\" messages; KPI cards show $0 / 0."
+  },
+  "TC_POACK_ANALYTICS_024": {
+    "tcId": "TC_POACK_ANALYTICS_024",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Dealer view opens on Last 7 Days for the Super Admin and the Admin user",
+    "preconditions": "Logged in as Super Admin. Admin user (PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD in .env).",
+    "steps": "1. Log in as Super Admin, open Analytics and select Dealer in the view filter.\n2. Note the period filter.\n3. As Super Admin, enable PO-ACK Recon and Purchase Order for the Admin user's organization.\n4. Log in as the Admin user, open Analytics and select Dealer.\n5. Note the period filter.",
+    "testData": "Expected default: Last 7 Days",
+    "expectedResult": "The Dealer view opens on \"Last 7 Days\" for both users. Known bug: it opens on \"Last 30 Days\"."
+  },
+  "TC_POACK_ANALYTICS_025": {
+    "tcId": "TC_POACK_ANALYTICS_025",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Super Admin sidebar",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Log in as Super Admin.\n2. Expand Settings in the sidebar.",
+    "testData": "-",
+    "expectedResult": "The sidebar shows Dashboard, Documents, SIF Conversion, PO-ACK Recon, Clients, Analytics, Audit Logs and Settings; Settings shows Users, Organizations and Plan Management."
+  },
+  "TC_POACK_ANALYTICS_026": {
+    "tcId": "TC_POACK_ANALYTICS_026",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Admin user sidebar when the organization has only PO-ACK Recon",
+    "preconditions": "Logged in as Super Admin. The Super Admin knows the Admin user's organization (Settings > Users > the user > Organization ID).",
+    "steps": "1. As Super Admin, open the Admin user's organization, Edit, Enabled Document Types: select only PO-ACK Recon, Save.\n2. Log in as the Admin user.\n3. Expand Settings in the sidebar.",
+    "testData": "Document types: PO-ACK Recon",
+    "expectedResult": "The sidebar shows PO-ACK Recon (the dashboard), Analytics, Users and Settings; Settings shows General and Billing."
+  },
+  "TC_POACK_ANALYTICS_027": {
+    "tcId": "TC_POACK_ANALYTICS_027",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Admin user sidebar when the organization has PO-ACK Recon and Purchase Order",
+    "preconditions": "Logged in as Super Admin. The Super Admin knows the Admin user's organization (Settings > Users > the user > Organization ID).",
+    "steps": "1. As Super Admin, open the Admin user's organization, Edit, Enabled Document Types: select PO-ACK Recon and Purchase Order, Save.\n2. Log in as the Admin user.\n3. Expand Settings in the sidebar.",
+    "testData": "Document types: PO-ACK Recon, Purchase Order",
+    "expectedResult": "The sidebar shows Dashboard, Documents, SIF Conversion (only when the organization has SIF Conversion ON), Clients, Analytics, Users and Settings; Settings shows General and Billing."
+  },
+  "TC_POACK_ANALYTICS_028": {
+    "tcId": "TC_POACK_ANALYTICS_028",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Dealer view of the Dashboard shows the PO-ACK Recon cards",
+    "preconditions": "Admin user (PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD in .env). The organization has PO-ACK Recon and Purchase Order.",
+    "steps": "1. Log in as the Admin user.\n2. On the Dashboard, select Dealer in the view filter above \"Upload New File\".",
+    "testData": "-",
+    "expectedResult": "The Dealer view shows the cards Total Projects, Discrepancy Critical, Reviewed, Processing and Pending Review with their counts, and New Project."
+  },
+  "TC_POACK_ANALYTICS_029": {
+    "tcId": "TC_POACK_ANALYTICS_029",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Admin user can create a project and web-upload a PO and its ACK",
+    "preconditions": "Admin user (PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD in .env). The organization has PO-ACK Recon and Purchase Order.",
+    "steps": "1. Note the Value at Risk of Analytics > Dealer (Last 30 Days) for the Super Admin and for the Admin user.\n2. As the Admin user, Dashboard > Dealer > New Project: enter a name and location, Create.\n3. Upload Documents: attach the PO and its ACK, Upload Files.\n4. Wait for the extraction.",
+    "testData": "Project: AUTO_AnalyticsVaR_<run>; files: SPATAB-57226-116400-DIRO.pdf (PO), 57226-116400-SPATAB-ACKS.pdf (ACK)",
+    "expectedResult": "The project is created, the files are uploaded and the document finishes processing with a Review button."
+  },
+  "TC_POACK_ANALYTICS_030": {
+    "tcId": "TC_POACK_ANALYTICS_030",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the review page shows the PO and ACK totals (Total on document)",
+    "preconditions": "Admin user (PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD in .env). TC_POACK_ANALYTICS_029 uploaded the PO and ACK.",
+    "steps": "1. Click Review on the uploaded document.\n2. Scroll down to the end of the PO and ACK line items.\n3. Note the last value of each side (Total on document).",
+    "testData": "-",
+    "expectedResult": "Each side shows \"Calculated total\" and \"Total on document\"; the PO and ACK \"Total on document\" are noted and their difference (ACK - PO) is calculated."
+  },
+  "TC_POACK_ANALYTICS_031": {
+    "tcId": "TC_POACK_ANALYTICS_031",
+    "module": "PO-ACK Analytics",
+    "description": "Verify Value at Risk goes up by the ACK - PO difference of the upload",
+    "preconditions": "Admin user (PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD in .env). TC_POACK_ANALYTICS_030 noted the totals.",
+    "steps": "1. Open Analytics > Dealer (Last 30 Days).\n2. Read the Value at Risk card.",
+    "testData": "SPATAB 57226-116400: PO $13,422.29, ACK $14,382.79: difference $960.50",
+    "expectedResult": "Value at Risk = the value before the upload + the ACK - PO difference."
+  },
+  "TC_POACK_ANALYTICS_032": {
+    "tcId": "TC_POACK_ANALYTICS_032",
+    "module": "PO-ACK Analytics",
+    "description": "Verify Value at Risk goes up again with a second PO and ACK upload",
+    "preconditions": "Admin user (PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD in .env). TC_POACK_ANALYTICS_031 passed.",
+    "steps": "1. Upload another PO and its ACK to the same project.\n2. Open Review and note both \"Total on document\".\n3. Open Analytics > Dealer (Last 30 Days).",
+    "testData": "Files: SPATAB-53758-113546-DIRO.pdf (PO), 53758-113546-SPATAB-ACKS.pdf (ACK): PO $47,585.13, ACK $51,320.48",
+    "expectedResult": "Value at Risk = the previous value + the ACK - PO difference of the second upload."
+  },
+  "TC_POACK_ANALYTICS_033": {
+    "tcId": "TC_POACK_ANALYTICS_033",
+    "module": "PO-ACK Analytics",
+    "description": "Verify the Super Admin's Value at Risk includes the Admin user's new Value at Risk",
+    "preconditions": "Logged in as Super Admin. TC_POACK_ANALYTICS_032 passed.",
+    "steps": "1. Log in as Super Admin.\n2. Open Analytics > Dealer (All Organizations, Last 30 Days).",
+    "testData": "-",
+    "expectedResult": "Super Admin Value at Risk = the Super Admin's value before the uploads + the Admin user's increase (both uploads)."
+  }
+}

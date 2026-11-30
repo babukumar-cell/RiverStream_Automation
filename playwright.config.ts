@@ -158,6 +158,22 @@ export default defineConfig({
       },
     },
     {
+      // PO-ACK Analytics: the Analytics page as the Super Admin (001-023, read-only); the Admin user PLAN_ADMIN_EMAIL's
+      // sidebar, Dealer mode, PO + ACK uploads and Value at Risk (024-033: the organization's document types are changed
+      // and restored, the projects are kept). Not part of test:main yet.
+      name: 'po-ack-analytics',
+      dependencies: ['setup'],
+      testMatch: [/po-ack-analytics[/\\][^/\\]+\.spec\.ts/],
+      use: {
+        ...devices['Desktop Chrome'],
+        channel: process.env.BROWSER_CHANNEL || undefined,
+        storageState: Config.adminStorageState,
+        viewport: { width: 1600, height: 900 },
+        // recorded for every case; the report shows it for the cases annotated 'video' (and for failures)
+        video: { mode: 'on', size: { width: 1600, height: 900 } },
+      },
+    },
+    {
       // Plan Management (Settings > Plan Management) as the Super Admin. It changes the shared, predefined plans:
       // plan-management-setup records them first, the last case and plan-management-teardown put them back.
       name: 'plan-management-setup',

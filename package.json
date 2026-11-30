@@ -28,6 +28,7 @@
     "test:upgrade-plan": "npm run allure:clean && playwright test --project=upgrade-plan",
     "test:sif": "npm run allure:clean && playwright test --project=sif-conversion",
     "test:erp-fail": "npm run allure:clean && playwright test --project=erp-fail",
+    "test:po-ack-analytics": "npm run allure:clean && playwright test --project=po-ack-analytics",
     "test:plan-management": "npm run allure:clean && playwright test --project=plan-management",
     "test:email": "playwright test --project=po-quote --project=erp-fail tests/po-quote-request",
     "test:main": "npm run allure:clean && playwright test --project=po-quote --project=po-ack --project=sif-conversion --project=autorenewal --project=erp-fail",

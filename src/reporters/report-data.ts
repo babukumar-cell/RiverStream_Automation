@@ -303,6 +303,7 @@ export const MODULES: ModuleDef[] = [
   { key: 'billing', order: 12, name: 'Auto Renewal & Billing', shortName: 'Auto Renewal', icon: '💳', idPrefixes: ['BILL'], pathHints: ['autorenewal'] },
   { key: 'erp', order: 13, name: 'ERP Fail', shortName: 'ERP Fail', icon: '⚠️', idPrefixes: ['ERP'], pathHints: ['erp-fail'] },
   { key: 'smoke', order: 14, name: 'Smoke Test', shortName: 'Smoke', icon: '💨', idPrefixes: ['SMOKE'], pathHints: ['smoke'] },
+  { key: 'poack-analytics', order: 15, name: 'PO-ACK Analytics', shortName: 'PO-ACK Analytics', icon: '📊', idPrefixes: ['POACK_ANALYTICS'], pathHints: ['po-ack-analytics'] },
   { key: 'plan-management', order: 16, name: 'Plan Management', shortName: 'Plan Management', icon: '🗂️', idPrefixes: ['PLAN'], pathHints: ['plan-management'] },
   { key: 'upgrade-plan', order: 17, name: 'Upgrade Plan', shortName: 'Upgrade Plan', icon: '⬆️', idPrefixes: ['UPGRADE'], pathHints: ['upgrade-plan'] },
 ];
