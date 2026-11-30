@@ -57,6 +57,10 @@ export class OrganizationDetailsPage extends BasePage {
   // Subscription
   readonly subscriptionHeading: Locator;
   readonly payNowButton: Locator;
+  /** Replaces Pay Now while the organization has an active paid plan (opens the Upgrade Plan pop-up) */
+  readonly upgradePlanButton: Locator;
+  /** "Already on the highest plan" badge in place of Upgrade plan (organization on Pro) */
+  readonly highestPlanBadge: Locator;
   readonly billHistoryButton: Locator;
   readonly planInput: Locator;
   readonly expiresAtInput: Locator;
@@ -118,6 +122,8 @@ export class OrganizationDetailsPage extends BasePage {
 
     this.subscriptionHeading = page.getByRole('heading', { name: 'Subscription', exact: true });
     this.payNowButton = page.getByRole('button', { name: 'Pay Now', exact: true });
+    this.upgradePlanButton = page.getByRole('button', { name: /^Upgrade plan$/i });
+    this.highestPlanBadge = page.locator('main').getByText('Already on the highest plan', { exact: true }).first();
     this.billHistoryButton = page.getByRole('button', { name: 'Bill History', exact: true });
     this.planInput = labelledInput(page, 'Plan');
     this.expiresAtInput = labelledInput(page, 'Expires At');

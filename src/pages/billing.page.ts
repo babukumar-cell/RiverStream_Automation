@@ -163,6 +163,92 @@ export async function clickWhenSettled(button: Locator): Promise<void> {
   await button.click();
 }
 
+/**
+ * "Upgrade your plan" pop-up (mid-term upgrade of an active paid plan), opened by "Upgrade plan" on the Billing
+ * Overview, from General settings (which redirects to Billing and opens it) or by the Super Admin on the organization
+ * details page. QA, Nov 2026:
+ *   "Upgrade your plan" / "Choose a higher plan" / "Currently on Starter"
+ *   plan cards (higher plans only): "Growth  Selected  $449 / month  5 users · 399 documents / month", "Pro  Choose ..."
+ *   "01 · PAY TODAY  $200  One-time upgrade charge  Growth · monthly plan $449  Less Starter · current plan - $249"
+ *   "02 · AVAILABLE IMMEDIATELY  Starter → Growth  399 Growth limit - 0 Already used = 399 Remaining  Usage carries over"
+ *   "03 · AUTOMATIC RENEWAL  Renewal date Dec 27, 2026  Plan renewing Growth · monthly  Renewal amount $449 / month"
+ *   "Note: The above benefits will apply on payment. ... contact support."  "Cancel"  "Continue to pay $200 & upgrade to Growth"
+ * Without a saved card it shows Stripe's card form.
+ */
+export class UpgradePlanDialog {
+  readonly page: Page;
+  readonly root: Locator;
+  readonly heading: Locator;
+  /** "Currently on Starter" */
+  readonly currentlyOn: Locator;
+  /** "= 399" Remaining (step 02) */
+  readonly remaining: Locator;
+  readonly payTodayStep: Locator;
+  readonly availableStep: Locator;
+  readonly renewalStep: Locator;
+  readonly benefitsNote: Locator;
+  readonly supportNote: Locator;
+  /** "Auto-renewal ... turned back on" (shown when auto-renewal was cancelled) */
+  readonly autoRenewalOnNote: Locator;
+  readonly savedCard: Locator;
+  readonly paymentElement: StripePaymentElement;
+  readonly cancelButton: Locator;
+  readonly payButton: Locator;
+  readonly error: Locator;
+
+  constructor(page: Page) {
+    this.page = page;
+    this.root = page.getByRole('dialog').filter({ hasText: /Upgrade your plan/i });
+    this.heading = this.root.getByText('Upgrade your plan', { exact: true }).first();
+    this.currentlyOn = this.root.getByText(/^Currently on \w+$/).first();
+    this.remaining = this.root.getByText('Remaining', { exact: true }).locator('xpath=preceding-sibling::*[1]');
+    this.payTodayStep = this.root.getByText(/Pay today/i).first();
+    this.availableStep = this.root.getByText(/Available immediately/i).first();
+    this.renewalStep = this.root.getByText(/Automatic renewal/i).first();
+    this.benefitsNote = this.root.getByText(/benefits .*(apply|available|start).*payment|on payment/i).first();
+    this.supportNote = this.root.getByText(/contact (our )?support/i).first();
+    this.autoRenewalOnNote = this.root.getByText(/auto-?renewal.*(turned|switched|back) on|turn(s|ed)? auto-?renewal (back )?on|re-?enable/i).first();
+    this.savedCard = this.root.getByText(/(visa|card|ending|•+)\s*.*4242/i).first();
+    this.paymentElement = new StripePaymentElement(page, '[role="dialog"] iframe[title*="Secure payment input"]');
+    this.cancelButton = this.root.getByRole('button', { name: 'Cancel', exact: true });
+    this.payButton = this.root.getByRole('button', { name: /^((Continue to pay|Pay) \$[\d,.]+ & upgrade to \w+|Processing\.*|Upgrading\.*)$/i });
+    this.error = this.root.locator('.text-red-600, [role="alert"]').first();
+  }
+
+  /** Plan selection card of the pop-up (the plan name with its "Selected" / "Choose" marker) */
+  card(plan: BillingPlan): Locator {
+    return this.root
+      .getByText(plan, { exact: true })
+      .locator('xpath=ancestor::*[.//*[normalize-space()="Selected" or normalize-space()="Choose"]][1]')
+      .first();
+  }
+
+  /** Names of the plans offered in the pop-up */
+  async offeredPlans(): Promise<BillingPlan[]> {
+    const out: BillingPlan[] = [];
+    for (const plan of ['Starter', 'Growth', 'Pro'] as const) {
+      if (await this.card(plan).count()) out.push(plan);
+    }
+    return out;
+  }
+
+  async selectPlan(plan: BillingPlan): Promise<void> {
+    await this.card(plan).click();
+    await expect(this.card(plan), `${plan} card`).toContainText('Selected');
+    await expect(this.payButton, `pay button for ${plan}`).toHaveText(new RegExp(`upgrade to ${plan}$`, 'i'));
+  }
+
+  /** Amount of the pay button ("Pay $200.00 & upgrade to Growth" -> "$200.00") */
+  async payAmount(): Promise<string> {
+    return ((await this.payButton.innerText()).match(/\$[\d,]+(\.\d{2})?/) ?? [''])[0];
+  }
+
+  async waitForOpen(): Promise<void> {
+    await expect(this.root).toBeVisible({ timeout: 30000 });
+    await expect(this.payButton.or(this.root.getByText(/no higher plan|highest plan/i)).first()).toBeVisible({ timeout: 30000 });
+  }
+}
+
 /** Settings > Billing (organization admin) */
 export class BillingPage extends BasePage {
   readonly heading: Locator;
@@ -180,6 +266,14 @@ export class BillingPage extends BasePage {
   readonly keepSubscriptionButton: Locator;
   readonly switchPlansNote: Locator;
   readonly selectedPlanValue: Locator;
+  /** Plan upgrade (replaces "Pay Now" while a paid plan is active) */
+  readonly upgradePlanButton: Locator;
+  readonly payNowButton: Locator;
+  /** "Upgraded from Starter on 11/24/2026" */
+  readonly upgradedNote: Locator;
+  readonly upgradeDialog: UpgradePlanDialog;
+  /** "You are already on the highest plan (Pro). There is no higher plan to upgrade to." (Billing Overview on Pro) */
+  readonly highestPlanMessage: Locator;
 
   // Payment Methods tab
   readonly subscribingTo: Locator;
@@ -213,6 +307,11 @@ export class BillingPage extends BasePage {
       { exact: true },
     );
     this.selectedPlanValue = page.getByText('Selected Plan', { exact: true }).locator('xpath=following-sibling::p[1]');
+    this.upgradePlanButton = page.locator('main').getByRole('button', { name: /^Upgrade plan$/i });
+    this.payNowButton = page.locator('main').getByRole('button', { name: 'Pay Now', exact: true });
+    this.upgradedNote = page.locator('main').getByText(/Upgraded from \w+ on /i).first();
+    this.upgradeDialog = new UpgradePlanDialog(page);
+    this.highestPlanMessage = page.getByText(/^You are already on the highest plan \(\w+\)\. There is no higher plan to upgrade to\.$/).first();
 
     this.subscribingTo = page.getByText(/^Subscribing to /);
     this.subscribingAmount = this.subscribingTo.locator('xpath=following-sibling::span[1]');

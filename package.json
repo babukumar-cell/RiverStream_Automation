@@ -25,6 +25,7 @@
     "test:review": "playwright test tests/review",
     "test:settings": "playwright test tests/settings",
     "test:autorenewal": "npm run allure:clean && playwright test --project=autorenewal",
+    "test:upgrade-plan": "npm run allure:clean && playwright test --project=upgrade-plan",
     "test:sif": "npm run allure:clean && playwright test --project=sif-conversion",
     "test:erp-fail": "npm run allure:clean && playwright test --project=erp-fail",
     "test:email": "playwright test --project=po-quote --project=erp-fail tests/po-quote-request",

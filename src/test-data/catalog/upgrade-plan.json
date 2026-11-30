@@ -1,0 +1,146 @@
+{
+  "TC_UPGRADE_001": {
+    "tcId": "TC_UPGRADE_001",
+    "module": "Upgrade Plan - Setup",
+    "description": "Verify that the Super Admin can find the Admin user's organization and its plan",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management and note the prices and limits of Starter, Growth and Pro.\n2. Open Settings > Users, search the Admin user and open the user details.\n3. Note the Organization ID.\n4. Open the organization page (Organizations > the organization).",
+    "testData": "Admin user: PLAN_ADMIN_EMAIL (.env)",
+    "expectedResult": "The user details show the Organization ID; the organization page shows its plan (or that the plan is expired), the documents used, the user limit and the retention."
+  },
+  "TC_UPGRADE_002": {
+    "tcId": "TC_UPGRADE_002",
+    "module": "Upgrade Plan - Setup",
+    "description": "Verify that the Admin can subscribe to the Starter (Monthly) plan when the organization has no active paid plan",
+    "preconditions": "Admin user (PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD in .env) of the organization under test. The organization has no active paid plan (expired or Free Trial).",
+    "steps": "1. Log in as the Admin user.\n2. Open Settings > Billing.\n3. Select Monthly and click Get Started on Starter.\n4. Enter the card and click Subscribe.",
+    "testData": "Card: 4242 4242 4242 4242, any future date, any CVC",
+    "expectedResult": "The subscription is Active: Current Subscription shows Starter (Monthly) and the Starter card has the Current Plan badge. (Skipped when the organization already has an active paid plan.)"
+  },
+  "TC_UPGRADE_003": {
+    "tcId": "TC_UPGRADE_003",
+    "module": "Upgrade Plan",
+    "description": "Verify that the Upgrade Plan button replaces Pay Now on the Billing Overview and opens the pop-up",
+    "preconditions": "Admin user (PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD in .env) of the organization under test. The organization is on an active Starter (Monthly) plan (TC_UPGRADE_002).",
+    "steps": "1. Open Settings > Billing.\n2. Click Upgrade Plan.",
+    "testData": "-",
+    "expectedResult": "No Pay Now; Upgrade Plan is shown and opens the Upgrade Plan pop-up."
+  },
+  "TC_UPGRADE_005": {
+    "tcId": "TC_UPGRADE_005",
+    "module": "Upgrade Plan",
+    "description": "Verify the Upgrade Plan pop-up on the organization page: only higher plans, the three steps and the price difference",
+    "preconditions": "Logged in as Super Admin. The organization is on an active Starter (Monthly) plan (TC_UPGRADE_002).",
+    "steps": "1. Open the organization page.\n2. Click Upgrade Plan.\n3. Select Pro, then Growth.\n4. Click Cancel.",
+    "testData": "Starter $249, Growth $449, Pro $649 (from Plan Management)",
+    "expectedResult": "Only Growth and Pro are offered; steps 01 Pay today, 02 Available immediately, 03 Automatic renewal; the pay button shows the full price difference (Growth $200, Pro $400); the saved card is shown; Cancel changes nothing."
+  },
+  "TC_UPGRADE_006": {
+    "tcId": "TC_UPGRADE_006",
+    "module": "Upgrade Plan",
+    "description": "Verify that the Super Admin can upgrade the organization from Starter to Growth and the current plan badge moves to Growth",
+    "preconditions": "Logged in as Super Admin. The organization is on an active Starter (Monthly) plan (TC_UPGRADE_002).",
+    "steps": "1. Open the organization page.\n2. Click Upgrade Plan.\n3. Select Growth.\n4. Click \"Pay $200.00 & upgrade to Growth\".\n5. Open the Billing page as the Admin user.",
+    "testData": "Growth: $449 - $249 = $200",
+    "expectedResult": "The pop-up closes; the organization page shows Growth (monthly); on Billing the Current Plan badge is on Growth (not Starter)."
+  },
+  "TC_UPGRADE_007": {
+    "tcId": "TC_UPGRADE_007",
+    "module": "Upgrade Plan",
+    "description": "Verify that the new plan shows on the Billing and Settings pages immediately, with the same renewal date",
+    "preconditions": "Admin user (PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD in .env) of the organization under test. The organization was upgraded to Growth (TC_UPGRADE_006).",
+    "steps": "1. Open Settings > Billing.\n2. Open Settings > General.",
+    "testData": "-",
+    "expectedResult": "Billing: Growth (Monthly), \"Upgraded from Starter on <today>\", the same renewal date, Upgrade Plan still offered (Pro is higher). General: Growth with the upgraded note."
+  },
+  "TC_UPGRADE_008": {
+    "tcId": "TC_UPGRADE_008",
+    "module": "Upgrade Plan",
+    "description": "Verify that the documents already used are carried over to the new plan limit",
+    "preconditions": "Logged in as Super Admin. The organization was upgraded to Growth (TC_UPGRADE_006).",
+    "steps": "1. Open the organization page.\n2. Read Document Limit.",
+    "testData": "Growth documents per month (from Plan Management)",
+    "expectedResult": "Document Limit shows \"<used> of <Growth documents>\": the documents used before the upgrade are kept."
+  },
+  "TC_UPGRADE_009": {
+    "tcId": "TC_UPGRADE_009",
+    "module": "Upgrade Plan",
+    "description": "Verify that the user limit switches to the new plan",
+    "preconditions": "Logged in as Super Admin. The organization was upgraded to Growth (TC_UPGRADE_006).",
+    "steps": "1. Open the organization page.\n2. Read User Limit.",
+    "testData": "Growth users (from Plan Management)",
+    "expectedResult": "User Limit shows \"<users> of <Growth users>\"."
+  },
+  "TC_UPGRADE_010": {
+    "tcId": "TC_UPGRADE_010",
+    "module": "Upgrade Plan",
+    "description": "Verify that the data retention switches to the new plan",
+    "preconditions": "Logged in as Super Admin. The organization was upgraded to Growth (TC_UPGRADE_006).",
+    "steps": "1. Open the organization page.\n2. Read Document Retention (Days).",
+    "testData": "Growth retention (from Plan Management)",
+    "expectedResult": "Document Retention shows the Growth retention days."
+  },
+  "TC_UPGRADE_011": {
+    "tcId": "TC_UPGRADE_011",
+    "module": "Upgrade Plan",
+    "description": "Verify that the upgrade payment is listed in Billing History as \"Upgrade from Starter\" with an invoice",
+    "preconditions": "Admin user (PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD in .env) of the organization under test. The organization was upgraded to Growth (TC_UPGRADE_006).",
+    "steps": "1. Open Settings > Billing > Billing History.\n2. Download the invoice of the \"Upgrade from Starter\" row.",
+    "testData": "-",
+    "expectedResult": "The row shows Growth (Monthly) and USD 200.00; the invoice PDF shows the invoice number and $200.00."
+  },
+  "TC_UPGRADE_012": {
+    "tcId": "TC_UPGRADE_012",
+    "module": "Upgrade Plan",
+    "description": "Verify that the Admin can upgrade from Growth to Pro on the Billing page and the current plan badge moves to Pro",
+    "preconditions": "Admin user (PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD in .env) of the organization under test. The organization was upgraded to Growth (TC_UPGRADE_006).",
+    "steps": "1. Open Settings > Billing.\n2. Click Upgrade Plan.\n3. Select Pro.\n4. Click \"Pay $200.00 & upgrade to Pro\".",
+    "testData": "Pro: $649 - $449 = $200",
+    "expectedResult": "Only Pro is offered with the three steps and $200; the pop-up closes after the payment; Billing shows Pro (Monthly) and the Current Plan badge is on Pro (not Growth)."
+  },
+  "TC_UPGRADE_013": {
+    "tcId": "TC_UPGRADE_013",
+    "module": "Upgrade Plan",
+    "description": "Verify the Pro limits after the second upgrade: usage carried over, users and retention",
+    "preconditions": "Logged in as Super Admin. The organization was upgraded to Pro (TC_UPGRADE_012).",
+    "steps": "1. Open the organization page.\n2. Open Settings > Billing as the Admin user.",
+    "testData": "Pro limits (from Plan Management)",
+    "expectedResult": "Document Limit \"<used> of <Pro documents>\", User Limit of Pro, Retention of Pro; Billing shows \"Upgraded from Growth on <today>\"."
+  },
+  "TC_UPGRADE_014": {
+    "tcId": "TC_UPGRADE_014",
+    "module": "Upgrade Plan",
+    "description": "Verify that the second upgrade is listed in Billing History as \"Upgrade from Growth\"",
+    "preconditions": "Admin user (PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD in .env) of the organization under test. The organization was upgraded to Pro (TC_UPGRADE_012).",
+    "steps": "1. Open Settings > Billing > Billing History.",
+    "testData": "-",
+    "expectedResult": "The \"Upgrade from Growth\" row shows Pro (Monthly), USD 200.00 and a downloadable invoice."
+  },
+  "TC_UPGRADE_015": {
+    "tcId": "TC_UPGRADE_015",
+    "module": "Upgrade Plan",
+    "description": "Verify that the Billing page tells the Admin the organization is already on the highest plan (Pro)",
+    "preconditions": "Admin user (PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD in .env) of the organization under test. The organization is on Pro.",
+    "steps": "1. Open Settings > Billing.",
+    "testData": "-",
+    "expectedResult": "Pro (Monthly) with the Current Plan badge; no Upgrade plan button; the message \"You are already on the highest plan (Pro). There is no higher plan to upgrade to.\" is shown."
+  },
+  "TC_UPGRADE_016": {
+    "tcId": "TC_UPGRADE_016",
+    "module": "Upgrade Plan",
+    "description": "Verify that the Super Admin sees the organization on Pro with the \"Already on the highest plan\" badge",
+    "preconditions": "Logged in as Super Admin. The organization is on Pro.",
+    "steps": "1. Open Settings > General as the Admin user.\n2. Open the organization page as the Super Admin.",
+    "testData": "-",
+    "expectedResult": "General settings offers no upgrade; the organization page shows Pro (monthly) and the badge \"Already on the highest plan\" in place of Upgrade plan."
+  },
+  "TC_UPGRADE_019": {
+    "tcId": "TC_UPGRADE_019",
+    "module": "Upgrade Plan - Manual",
+    "description": "Verify that the next billing cycle renews the upgraded plan at full price with full limits",
+    "preconditions": "Upgraded plan at the end of its term.",
+    "steps": "1. Wait for the renewal.\n2. Check Billing History and the organization limits.",
+    "testData": "-",
+    "expectedResult": "The upgraded plan renews at its full price with its full limits and the usage resets."
+  }
+}

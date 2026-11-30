@@ -106,6 +106,20 @@ export default defineConfig({
       },
     },
     {
+      // Upgrade Plan (TC_UPGRADE_001-019; were TC_BILL_035-061): mid-term upgrades Starter -> Growth (Super Admin) ->
+      // Pro (Admin) on the organization of the Admin user PLAN_ADMIN_EMAIL; reset the organization (expired) before a full run.
+      name: 'upgrade-plan',
+      dependencies: ['setup'],
+      testMatch: [/upgrade-plan[/\\][^/\\]+\.spec\.ts/],
+      use: {
+        ...devices['Desktop Chrome'],
+        channel: process.env.BROWSER_CHANNEL || undefined,
+        storageState: Config.adminStorageState,
+        viewport: { width: 1600, height: 900 },
+        video: { mode: 'on', size: { width: 1600, height: 900 } },
+      },
+    },
+    {
       // Smoke suite (TC_SMOKE_001-020, workbook 11_Smoke_Test.xlsx): one quick pass over every module as the Super Admin
       name: 'smoke',
       dependencies: ['setup'],

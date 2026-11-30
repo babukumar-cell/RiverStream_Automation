@@ -303,6 +303,7 @@ export const MODULES: ModuleDef[] = [
   { key: 'billing', order: 12, name: 'Auto Renewal & Billing', shortName: 'Auto Renewal', icon: '💳', idPrefixes: ['BILL'], pathHints: ['autorenewal'] },
   { key: 'erp', order: 13, name: 'ERP Fail', shortName: 'ERP Fail', icon: '⚠️', idPrefixes: ['ERP'], pathHints: ['erp-fail'] },
   { key: 'smoke', order: 14, name: 'Smoke Test', shortName: 'Smoke', icon: '💨', idPrefixes: ['SMOKE'], pathHints: ['smoke'] },
+  { key: 'upgrade-plan', order: 17, name: 'Upgrade Plan', shortName: 'Upgrade Plan', icon: '⬆️', idPrefixes: ['UPGRADE'], pathHints: ['upgrade-plan'] },
 ];
 
 export const GENERAL_MODULE: ModuleDef = {
