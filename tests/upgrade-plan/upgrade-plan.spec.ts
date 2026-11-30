@@ -225,7 +225,7 @@ test.describe('River Stream - Upgrade Plan (TC_UPGRADE_001 - 019)', () => {
 
   test("TC_UPGRADE_001: Verify that the Super Admin can find the Admin user's organization and its plan.", VIDEO, async ({ page }) => {
     const email = process.env.PLAN_ADMIN_EMAIL;
-    test.skip(!email || !process.env.PLAN_ADMIN_PASSWORD, 'Not run: PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD are not set in .env.');
+    test.skip(!email || !process.env.PLAN_ADMIN_PASSWORD, 'Not run: PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD are not set (.env locally; repository secrets on GitHub Actions).');
     await asSuperAdmin(page);
 
     // Plan prices and limits of this run (Plan Management, GET listAllPlans)

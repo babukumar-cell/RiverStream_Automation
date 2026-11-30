@@ -144,7 +144,7 @@ export async function expectSidebar(page: Page, main: string[], settings: string
 export async function findAdminOrg(page: Page): Promise<void> {
   if (ds.orgId) return;
   const email = process.env.PLAN_ADMIN_EMAIL;
-  test.skip(!email || !process.env.PLAN_ADMIN_PASSWORD, 'Not run: PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD are not set in .env.');
+  test.skip(!email || !process.env.PLAN_ADMIN_PASSWORD, 'Not run: PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD are not set (.env locally; repository secrets on GitHub Actions).');
   await asSuperAdmin(page);
   const users = new UsersPage(page);
   await users.goto();

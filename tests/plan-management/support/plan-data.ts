@@ -193,7 +193,7 @@ export async function withSuperAdmin<T>(browser: Browser, fn: (page: Page) => Pr
 export async function signInAsPlanAdmin(page: Page): Promise<void> {
   const email = process.env.PLAN_ADMIN_EMAIL;
   const password = process.env.PLAN_ADMIN_PASSWORD;
-  test.skip(!email || !password, 'Not run: PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD are not set in .env.');
+  test.skip(!email || !password, 'Not run: PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD are not set (.env locally; repository secrets on GitHub Actions).');
   await page.context().clearCookies();
   const login = new LoginPage(page);
   await login.navigate();
