@@ -1,0 +1,72 @@
+{
+  "TC_History_01": {
+    "tcId": "TC_History_01",
+    "module": "review",
+    "description": "Verify the History of a newly uploaded document shows the upload",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Click Upload New File in the Dashboard.\n2. Select Purchase Order, choose a PDF and upload it.\n3. Click Review on the new document in the Dashboard once it is processed.\n4. Click History.",
+    "testData": "sample-invoice.pdf (copy named AUTO_HISTORY_<run>.pdf)",
+    "expectedResult": "History shows one \"Document uploaded\" entry, first, with the file name, \"Upload\" and the user who uploaded it, at today's time.",
+    "order": 36
+  },
+  "TC_History_02": {
+    "tcId": "TC_History_02",
+    "module": "review",
+    "description": "Verify an Admin user can upload a file and see its upload in the History",
+    "preconditions": "The automation user riverstreamautomation@gmail.com / Test@123 is an Admin of an organization with Purchase Orders. While its account setup is incomplete (password not set) the case fails at sign-in.",
+    "steps": "1. Log in as the automation Admin user (riverstreamautomation@gmail.com).\n2. Click Upload New File in the Dashboard, select Purchase Order, choose a PDF and upload it.\n3. Click Review on the new document once it is processed.\n4. Click History.",
+    "testData": "sample-invoice.pdf (copy named AUTO_HISTORY_ADM_<run>.pdf)",
+    "expectedResult": "History shows one \"Document uploaded\" entry with the file name, \"Upload\" and the Admin user who uploaded it, at today's time (highlighted).",
+    "order": 37
+  },
+  "TC_History_03": {
+    "tcId": "TC_History_03",
+    "module": "review",
+    "description": "Verify the JSON view is removed and the History tab is available",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Click Review on a PDF document in the Dashboard.\n2. Check the tabs.\n3. Click History.",
+    "testData": "",
+    "expectedResult": "JSON View tab is not shown; Extracted data and History tabs are shown; History lists the document activities.",
+    "order": 38
+  },
+  "TC_History_04": {
+    "tcId": "TC_History_04",
+    "module": "review",
+    "description": "Verify the redesigned Order Line Items expanded view",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Click Review on a PDF document in the Dashboard.\n2. Click the expand icon of Order Line Items.\n3. Close it.",
+    "testData": "",
+    "expectedResult": "The expanded view opens over the page with the row count, subtotal, columns (Product Code, Description, Qty, Amount, Actions...), Edit and a delete action on each row.",
+    "order": 39
+  },
+  "TC_History_05": {
+    "tcId": "TC_History_05",
+    "module": "review",
+    "description": "Verify the History of a SIF document submitted to ERP successfully (Failed SIF fixed with an ERP customer)",
+    "preconditions": "Logged in as Super Admin; a SIF document with status Failed (documents already in ERP cannot be submitted again).",
+    "steps": "1. Click Review on the Failed SIF document in the Dashboard.\n2. Edit Customer name to \"Corp Design\" (a customer in ERP).\n3. Delete a line item in Order Line Items.\n4. Click Complete.\n5. Click Submit to ERP.\n6. Click History.",
+    "testData": "",
+    "expectedResult": "The document becomes Success; History shows Document uploaded (file name, upload details), the Customer name change (old -> new), the deleted line item, review completed and the ERP submission with \"Success in Frappe\" and the order number.",
+    "order": 40
+  },
+  "TC_History_06": {
+    "tcId": "TC_History_06",
+    "module": "review",
+    "description": "Verify the History of a PDF document partially inserted into ERP (Failed PDF with one line without quantity)",
+    "preconditions": "Logged in as Super Admin; a PDF document with status Failed and 3+ line items.",
+    "steps": "1. Click Review on the Failed PDF document in the Dashboard.\n2. Edit Customer name to a customer in ERP.\n3. Delete a line item; in Edit, set line 1 to an ERP product (CD-P22FF-G, qty 1) and clear the quantity of line 2; Save all.\n4. Click Complete.\n5. Click Submit to ERP.\n6. Click History.",
+    "testData": "",
+    "expectedResult": "The document becomes Partially Success; History shows the actions and the ERP submission with \"Partial Success in Frappe\", \"N of M lines added\", the order number and the line items not inserted with their reason (e.g. \"Line 2 (...): Quantity missing\").",
+    "order": 41
+  },
+  "TC_History_07": {
+    "tcId": "TC_History_07",
+    "module": "review",
+    "description": "Verify the History of an Excel document that failed in ERP",
+    "preconditions": "Logged in as Super Admin; an Excel document with status Failed and 2+ line items.",
+    "steps": "1. Click Review on the Excel document in the Dashboard.\n2. Edit any field.\n3. Delete a line item.\n4. Click Complete.\n5. Click Submit to ERP.\n6. Click History.",
+    "testData": "",
+    "expectedResult": "History shows the actions and the ERP submission as failed, with the failure reason.",
+    "order": 42
+  }
+}

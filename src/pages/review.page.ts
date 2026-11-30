@@ -44,7 +44,8 @@ export const FIELD_LABELS: Record<ReviewFieldKey, string> = {
  *  - header: "Back to Documents|Dashboard", "Document Review", status badge, "Submit to ERP"
  *  - left card: file name, "Original PDF document", page / zoom / download / search toolbar, PDF viewer
  *    (react-pdf-viewer: one region "Page N" per page, drawn on a canvas)
- *  - right card: "Document Analysis", "Complete", tabs "Extracted Data" / "JSON View", one card per field
+ *  - right card: "Document Analysis", "Complete", tabs "Extracted data" / "History" (the History tab replaced the
+ *    JSON View in Nov 2026: a timeline of the document's activities), one card per field
  *    (confidence badge, value, "Source: Page N", copy / edit / pick-from-PDF buttons), Swap buttons between
  *    billing and shipping, and the "Order Line Items" summary that expands into a table popup.
  * Edits on the page stay in the browser until "Complete" saves them (POST /api/updateDocument).
@@ -78,9 +79,11 @@ export class ReviewPage extends BasePage {
   readonly analysisHeading: Locator;
   readonly completeButton: Locator;
   readonly extractedDataTab: Locator;
-  readonly jsonViewTab: Locator;
+  /** History tab (replaced the JSON View): the document's activities, oldest first */
+  readonly historyTab: Locator;
+  readonly historyList: Locator;
+  readonly historyEntries: Locator;
   readonly tabPanel: Locator;
-  readonly jsonBlock: Locator;
   readonly swapNamesButton: Locator;
   readonly swapAddressesButton: Locator;
   readonly lineItemsSummary: Locator;
@@ -131,9 +134,10 @@ export class ReviewPage extends BasePage {
     this.analysisHeading = page.getByRole('heading', { name: 'Document Analysis' });
     this.completeButton = page.getByRole('button', { name: 'Complete', exact: true });
     this.extractedDataTab = page.getByRole('tab', { name: 'Extracted Data' });
-    this.jsonViewTab = page.getByRole('tab', { name: 'JSON View' });
+    this.historyTab = page.getByRole('tab', { name: 'History', exact: true });
+    this.historyList = page.getByRole('list', { name: 'Document history' });
+    this.historyEntries = this.historyList.getByTestId('history-entry');
     this.tabPanel = page.getByRole('tabpanel');
-    this.jsonBlock = this.tabPanel.locator('pre');
     // Two Swap buttons: addressee names, then addresses
     this.swapNamesButton = page.getByRole('button', { name: 'Swap', exact: true }).nth(0);
     this.swapAddressesButton = page.getByRole('button', { name: 'Swap', exact: true }).nth(1);
@@ -323,6 +327,11 @@ export class ReviewPage extends BasePage {
     return this.fieldCard(label).locator('button:has(svg.lucide-check)');
   }
 
+  /** History entries of one type: document_uploaded, fields_edited, review_completed, erp_submitted */
+  historyEntry(type: 'document_uploaded' | 'fields_edited' | 'review_completed' | 'erp_submitted'): Locator {
+    return this.historyEntries.and(this.page.locator(`[data-entry-type="${type}"]`));
+  }
+
   /** Displayed value with line breaks / repeated spaces collapsed. */
   async fieldText(label: string): Promise<string> {
     return (await this.fieldValue(label).innerText()).replace(/\s+/g, ' ').trim();
@@ -395,3 +404,171 @@ export class ReviewPage extends BasePage {
 }
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// =========================================================================================
+// Floating document ("Pop out document")
+// =========================================================================================
+
+export type ResizeHandle = 'top' | 'bottom' | 'left' | 'right' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
+
+export interface Box {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * Review page document popped out into a floating window (Nov 2026 UI):
+ *  - "Pop out document" (title "Open the document in a floating window") above the document
+ *  - a fixed role=dialog named after the file: header (drag handle, cursor: move) with the file name and the buttons
+ *    "Minimise to the corner", "Put back in the page" and "Close"; the document toolbar and viewer below;
+ *    8 resize handles (4 edges, 4 corners)
+ *  - in the page: "The document is open in a floating window" with "Dock it here"
+ *  - minimised: a chip in the bottom-right corner (role=dialog "<file> (minimised)", "click to restore", Restore)
+ * Measured in QA (1600x900): default 24,150 720x726; kept 8 px inside the browser window; 360x260 minimum;
+ * dock / close and pop out again keeps the last position and size; a page refresh resets it.
+ */
+export class FloatingDocument {
+  static readonly MARGIN = 8;
+  static readonly MIN = { width: 360, height: 260 };
+
+  readonly page: Page;
+  readonly popOutButton: Locator;
+  readonly root: Locator;
+  readonly header: Locator;
+  readonly title: Locator;
+  readonly minimiseButton: Locator;
+  readonly putBackButton: Locator;
+  readonly closeButton: Locator;
+  readonly placeholder: Locator;
+  readonly dockHereButton: Locator;
+  readonly minimised: Locator;
+  readonly restoreButton: Locator;
+  readonly fileTypeLabel: Locator;
+  readonly pageIndicator: Locator;
+  readonly prevPageButton: Locator;
+  readonly nextPageButton: Locator;
+  readonly zoomInButton: Locator;
+  readonly zoomOutButton: Locator;
+  readonly zoomLevel: Locator;
+  readonly scroller: Locator;
+  readonly canvas: Locator;
+
+  constructor(page: Page) {
+    this.page = page;
+    this.popOutButton = page.getByRole('button', { name: 'Pop out document', exact: true });
+    this.root = page.locator('div.fixed[role="dialog"][aria-label]:not([aria-label$="(minimised)"])');
+    this.header = this.root.locator('div.cursor-move').first();
+    this.title = this.header.locator('span').first();
+    this.minimiseButton = this.root.getByRole('button', { name: 'Minimise', exact: true });
+    this.putBackButton = this.root.locator('button[title="Put back in the page"]');
+    this.closeButton = this.root.locator('button[title="Close"]');
+    this.placeholder = page.getByText('The document is open in a floating window', { exact: true });
+    this.dockHereButton = page.getByRole('button', { name: 'Dock it here', exact: true });
+    this.minimised = page.locator('[role="dialog"][aria-label$="(minimised)"]');
+    this.restoreButton = this.minimised.getByRole('button', { name: 'Restore', exact: true });
+    this.fileTypeLabel = this.root.getByText(/^Original \w+ document$/);
+    this.pageIndicator = this.root.getByText(/^Page \d+ \/ \d+$/);
+    this.prevPageButton = this.pageIndicator.locator('xpath=preceding-sibling::button[1]');
+    this.nextPageButton = this.pageIndicator.locator('xpath=following-sibling::button[1]');
+    this.zoomInButton = this.root.getByRole('button', { name: 'Zoom in' });
+    this.zoomOutButton = this.root.getByRole('button', { name: 'Zoom out' });
+    this.zoomLevel = this.root.getByText(/^\d+%$/).first();
+    this.scroller = this.root.locator('.rpv-core__inner-pages').first();
+    this.canvas = this.root.locator('canvas');
+  }
+
+  handle(h: ResizeHandle): Locator {
+    const sel: Record<ResizeHandle, string> = {
+      top: '.cursor-ns-resize.top-0',
+      bottom: '.cursor-ns-resize.bottom-0',
+      left: '.cursor-ew-resize.left-0',
+      right: '.cursor-ew-resize.right-0',
+      'top-left': '.cursor-nwse-resize.top-0.left-0',
+      'top-right': '.cursor-nesw-resize.top-0.right-0',
+      'bottom-left': '.cursor-nesw-resize.bottom-0.left-0',
+      'bottom-right': '.cursor-nwse-resize.bottom-0.right-0',
+    };
+    return this.root.locator(sel[h]);
+  }
+
+  /** Text layer of one page of the floating viewer */
+  pdfPage(n: number): Locator {
+    return this.root.getByRole('region', { name: `Page ${n}`, exact: true });
+  }
+
+  /** Pops the document out and waits for the floating window to show the document */
+  async popOut(): Promise<Box> {
+    await this.popOutButton.click();
+    await expect(this.root).toBeVisible();
+    await expect(this.canvas.first().or(this.root.getByText(/SIF Viewer|^Showing sheet/).first())).toBeVisible({ timeout: 30_000 });
+    return this.box();
+  }
+
+  async box(): Promise<Box> {
+    const b = await this.root.boundingBox();
+    expect(b, 'floating window on screen').toBeTruthy();
+    return { x: Math.round(b!.x), y: Math.round(b!.y), width: Math.round(b!.width), height: Math.round(b!.height) };
+  }
+
+  /** Drags from a point by (dx, dy) in small steps, like a user */
+  private async dragFrom(x: number, y: number, dx: number, dy: number): Promise<void> {
+    await this.page.mouse.move(x, y);
+    await this.page.mouse.down();
+    await this.page.mouse.move(x + dx / 2, y + dy / 2, { steps: 6 });
+    await this.page.mouse.move(x + dx, y + dy, { steps: 6 });
+    await this.page.mouse.up();
+    await this.page.waitForTimeout(300);
+  }
+
+  /** Moves the window by its header (grabbed left of the buttons) */
+  async move(dx: number, dy: number): Promise<Box> {
+    const h = (await this.header.boundingBox())!;
+    await this.dragFrom(h.x + 60, h.y + h.height / 2, dx, dy);
+    return this.box();
+  }
+
+  /** Moves the window so its top-left corner is at (x, y) */
+  async moveTo(x: number, y: number): Promise<Box> {
+    const b = await this.box();
+    return this.move(x - b.x, y - b.y);
+  }
+
+  async resize(h: ResizeHandle, dx: number, dy: number): Promise<Box> {
+    const b = (await this.handle(h).boundingBox())!;
+    await this.dragFrom(b.x + b.width / 2, b.y + b.height / 2, dx, dy);
+    return this.box();
+  }
+
+  /** Resizes from the bottom-right corner to the given size */
+  async resizeTo(width: number, height: number): Promise<Box> {
+    const b = await this.box();
+    return this.resize('bottom-right', width - b.width, height - b.height);
+  }
+
+  /** The window lies inside the browser window, MARGIN px from each edge */
+  async expectInsideViewport(): Promise<void> {
+    const b = await this.box();
+    const vp = this.page.viewportSize()!;
+    const m = FloatingDocument.MARGIN;
+    expect(b.x, 'left edge inside the page').toBeGreaterThanOrEqual(m - 1);
+    expect(b.y, 'top edge inside the page').toBeGreaterThanOrEqual(m - 1);
+    expect(b.x + b.width, 'right edge inside the page').toBeLessThanOrEqual(vp.width - m + 1);
+    expect(b.y + b.height, 'bottom edge inside the page').toBeLessThanOrEqual(vp.height - m + 1);
+  }
+
+  /** Nothing covers `target`: the topmost element at its centre is it or inside it */
+  static async isOnTop(target: Locator): Promise<boolean> {
+    const b = await target.boundingBox();
+    if (!b) return false;
+    return target.evaluate(
+      (el, p) => {
+        const top = document.elementFromPoint(p.x, p.y);
+        // a disabled button lets the pointer through to its container: that still means nothing covers it
+        return !!top && (el === top || el.contains(top) || top.contains(el));
+      },
+      { x: b.x + b.width / 2, y: b.y + b.height / 2 },
+    );
+  }
+}

@@ -108,18 +108,8 @@ test.describe('River Stream - Document Review Suite: screenshot evidence', () =>
   // Extracted data
   // =========================================================================
 
-  test('TC_Review page_011: Verify JSON View tab display', async ({ reviewPage }) => {
-    const po = reviewPo('main');
-    await openDoc(reviewPage, 'main');
-    await reviewPage.jsonViewTab.click();
-    await expect(reviewPage.jsonViewTab).toHaveAttribute('aria-selected', 'true');
-    await expect(reviewPage.jsonBlock).toBeVisible();
-    const data = JSON.parse(await reviewPage.jsonBlock.innerText());
-    expect(data.purchase_order?.value, 'purchase_order in the JSON').toBe(po.poNumber);
-    expect(data.customer_name?.value, 'customer_name in the JSON').toBe(po.customer);
-    expect(data.order_line_items, 'order_line_items in the JSON').toHaveLength(po.lines.length);
-    await expect(reviewPage.jsonBlock).toContainText(`"purchase_order"`);
-  });
+  // TC_Review page_011 (JSON View) was replaced by the History cases in review-history.spec.ts (TC_History_01 - 07):
+  // the History tab replaced the JSON View in Nov 2026.
 
   test('TC_Review page_012: Verify extracted field values', async ({ reviewPage }) => {
     const po = reviewPo('main');
@@ -179,8 +169,9 @@ test.describe('River Stream - Document Review Suite: screenshot evidence', () =>
       if (r.url().includes('/api/') && r.status() >= 400) errors.push(`HTTP ${r.status()}: ${r.request().method()} ${r.url()}`);
     });
     const doc = await openDoc(reviewPage, 'main');
-    await reviewPage.jsonViewTab.click();
-    await expect(reviewPage.jsonBlock).toBeVisible();
+    // History tab (replaced the JSON View), then back to the extracted data
+    await reviewPage.historyTab.click();
+    await expect(reviewPage.historyEntries.first(), 'History entries').toBeVisible();
     await reviewPage.extractedDataTab.click();
     await expect(reviewPage.fieldValue(FIELD_LABELS.purchase_order)).toHaveText(reviewPo('main').poNumber);
     expect(doc.status).toBe('extracted');

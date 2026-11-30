@@ -36,6 +36,11 @@ export interface CatalogEntry {
   testData?: string;
   expectedResult?: string;
   actualResult?: string;
+  /**
+   * Position of the case in its test case sheet (e.g. the Review page sheet of the PO and Quote workbook). Cases of a
+   * module that have one are listed in this order, before the others (whose order is unchanged).
+   */
+  order?: number;
 }
 
 export type Catalog = Record<string, CatalogEntry>;
@@ -104,6 +109,8 @@ export interface ReportCase extends RawCase {
   failureReason?: string;
   skipReason?: string;
   knownDefects: string[];
+  /** CatalogEntry.order */
+  sheetOrder?: number;
 }
 
 export interface StatusCounts {
@@ -813,6 +820,7 @@ export function enrichCase(raw: RawCase, catalog: Catalog): ReportCase {
     failureReason,
     skipReason,
     knownDefects,
+    sheetOrder: entry?.order,
   };
 }
 
@@ -850,8 +858,13 @@ function orderCases(cases: ReportCase[]): ReportCase[] {
     .sort((a, b) => {
       const ga = groups.get(a.key)!;
       const gb = groups.get(b.key)!;
+      const oa = a.c.sheetOrder;
+      const ob = b.c.sheetOrder;
       return (
         a.c.module.order - b.c.module.order ||
+        // cases with a sheet position: in the sheet's order, before the module's other cases
+        Number(ob !== undefined) - Number(oa !== undefined) ||
+        (oa !== undefined && ob !== undefined ? oa - ob : 0) ||
         ga.min - gb.min ||
         ga.first - gb.first ||
         a.id.num - b.id.num ||

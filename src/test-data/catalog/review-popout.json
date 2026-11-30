@@ -1,0 +1,227 @@
+{
+  "TC_Popout_01": {
+    "tcId": "TC_Popout_01",
+    "module": "review",
+    "description": "\"Pop out document\" button is visible",
+    "steps": "1) Open a processed document's review page.\n2) Check the document view area.",
+    "testData": "",
+    "expectedResult": "\"Pop out document\" button with icon should be visible on the document view.",
+    "order": 11
+  },
+  "TC_Popout_02": {
+    "tcId": "TC_Popout_02",
+    "module": "review",
+    "description": "Document pops out as a floating view",
+    "steps": "1) Click \"Pop out document\".",
+    "testData": "",
+    "expectedResult": "Clicking \"Pop out document\" should open the document as a floating window over the review page, showing the same document and page.",
+    "order": 12
+  },
+  "TC_Popout_03": {
+    "tcId": "TC_Popout_03",
+    "module": "review",
+    "description": "Dock the document back",
+    "steps": "1) Pop out the document.\n2) Click the dock/close option on the floating view.",
+    "testData": "",
+    "expectedResult": "Docking the view should return the document to its original position in the review page and show the \"Pop out document\" button again.",
+    "order": 13
+  },
+  "TC_Popout_04": {
+    "tcId": "TC_Popout_04",
+    "module": "review",
+    "description": "Move floating view freely",
+    "steps": "1) Pop out the document.\n2) Drag the view by its header to different positions (left, right, top, bottom, centre).",
+    "testData": "",
+    "expectedResult": "The view should move smoothly when dragged and stay where it is dropped.",
+    "order": 14
+  },
+  "TC_Popout_05": {
+    "tcId": "TC_Popout_05",
+    "module": "review",
+    "description": "View stays within review page boundaries",
+    "steps": "1) Drag the view beyond the screen edges (left, right, top, bottom).",
+    "testData": "",
+    "expectedResult": "The view should stop at the page boundary, with the header always visible so it can be dragged back.",
+    "order": 15
+  },
+  "TC_Popout_06": {
+    "tcId": "TC_Popout_06",
+    "module": "review",
+    "description": "Dragging only by the header",
+    "steps": "1) Try to drag the view by clicking inside the document content.",
+    "testData": "",
+    "expectedResult": "Clicking inside the document content should scroll or select as normal and should not move the view.",
+    "order": 16
+  },
+  "TC_Popout_07": {
+    "tcId": "TC_Popout_07",
+    "module": "review",
+    "description": "Resize from each edge",
+    "steps": "1) Drag the top, bottom, left and right edges of the view.",
+    "testData": "",
+    "expectedResult": "The view should resize in the dragged direction from each edge, and the resize cursor should show on hover.",
+    "order": 17
+  },
+  "TC_Popout_08": {
+    "tcId": "TC_Popout_08",
+    "module": "review",
+    "description": "Resize from each corner",
+    "steps": "1) Drag each of the four corners.",
+    "testData": "",
+    "expectedResult": "The view should resize both width and height together when dragged from a corner.",
+    "order": 18
+  },
+  "TC_Popout_09": {
+    "tcId": "TC_Popout_09",
+    "module": "review",
+    "description": "Minimum size limit",
+    "steps": "1) Resize the view to be as small as possible.",
+    "testData": "",
+    "expectedResult": "The view should stop at a minimum size where the header, controls and part of the document remain usable.",
+    "order": 19
+  },
+  "TC_Popout_10": {
+    "tcId": "TC_Popout_10",
+    "module": "review",
+    "description": "Maximum size limit",
+    "steps": "1) Resize the view to be as large as possible.",
+    "testData": "",
+    "expectedResult": "The view should not grow beyond the review page or browser window.",
+    "order": 20
+  },
+  "TC_Popout_11": {
+    "tcId": "TC_Popout_11",
+    "module": "review",
+    "description": "Extracted data fields remain usable",
+    "steps": "1) Place the floating view next to the extracted data.\n2) Click, edit and save a few fields.",
+    "testData": "",
+    "expectedResult": "Extracted data fields should be editable and savable without the floating view blocking input.",
+    "order": 21
+  },
+  "TC_Popout_12": {
+    "tcId": "TC_Popout_12",
+    "module": "review",
+    "description": "Dropdowns, popups and dialogs show above the view",
+    "steps": "1) With the view floating, open a dropdown, a date picker, a confirmation dialog and a toast message.",
+    "testData": "",
+    "expectedResult": "Dropdowns, date pickers, dialogs and toast messages should appear above the floating view and not be hidden behind it.",
+    "order": 22
+  },
+  "TC_Popout_13": {
+    "tcId": "TC_Popout_13",
+    "module": "review",
+    "description": "Document readable after resize",
+    "steps": "1) Resize the view to small, medium and large sizes.",
+    "testData": "",
+    "expectedResult": "The document should re-render clearly at each size, without blur, cropping or distortion.",
+    "order": 23
+  },
+  "TC_Popout_14": {
+    "tcId": "TC_Popout_14",
+    "module": "review",
+    "description": "Scrolling within the view",
+    "steps": "1) Resize the view smaller than the document.\n2) Scroll vertically and horizontally inside it.",
+    "testData": "",
+    "expectedResult": "Scrollbars should appear when the view is smaller than the document, and the full document should be reachable.",
+    "order": 24
+  },
+  "TC_Popout_15": {
+    "tcId": "TC_Popout_15",
+    "module": "review",
+    "description": "Zoom and page controls work",
+    "steps": "1) In the floating view, use zoom in/out, fit to width and page navigation (if available).",
+    "testData": "",
+    "expectedResult": "Zoom, fit to width and page navigation controls should work the same as in the docked view.",
+    "order": 25
+  },
+  "TC_Popout_16": {
+    "tcId": "TC_Popout_16",
+    "module": "review",
+    "description": "Multi-page document",
+    "steps": "1) Pop out a multi-page document.\n2) Navigate through all pages after resizing.",
+    "testData": "",
+    "expectedResult": "All pages of a multi-page document should display correctly at the resized size.",
+    "order": 26
+  },
+  "TC_Popout_17": {
+    "tcId": "TC_Popout_17",
+    "module": "review",
+    "description": "Different file types",
+    "steps": "1) Pop out PDF, image (PNG/JPG) and other supported formats.",
+    "testData": "",
+    "expectedResult": "Each supported file format (PDF, PNG, JPG, etc.) should display correctly and be readable when moved and resized.",
+    "order": 27
+  },
+  "TC_Popout_18": {
+    "tcId": "TC_Popout_18",
+    "module": "review",
+    "description": "Position and size kept while editing",
+    "steps": "1) Move and resize the view.\n2) Edit several extracted fields and save.",
+    "testData": "",
+    "expectedResult": "The view should stay in the same position and size while editing and saving extracted fields.",
+    "order": 28
+  },
+  "TC_Popout_19": {
+    "tcId": "TC_Popout_19",
+    "module": "review",
+    "description": "Position and size kept while scrolling the page",
+    "steps": "1) Move and resize the view.\n2) Scroll the review page up and down.",
+    "testData": "",
+    "expectedResult": "The view should stay fixed at the same screen position and size while scrolling the review page.",
+    "order": 29
+  },
+  "TC_Popout_20": {
+    "tcId": "TC_Popout_20",
+    "module": "review",
+    "description": "Position and size kept when switching tabs or sections",
+    "steps": "1) Move and resize the view.\n2) Switch between tabs/sections of extracted data (e.g. header, line items).",
+    "testData": "",
+    "expectedResult": "The view should keep its position and size when switching between tabs or sections of extracted data.",
+    "order": 30
+  },
+  "TC_Popout_21": {
+    "tcId": "TC_Popout_21",
+    "module": "review",
+    "description": "Behaviour after dock and pop out again",
+    "steps": "1) Move and resize the view.\n2) Dock it.\n3) Pop it out again.",
+    "testData": "",
+    "expectedResult": "When docked and popped out again, the view should open at the last position and size, or at the default, as per the agreed behaviour.",
+    "order": 31
+  },
+  "TC_Popout_22": {
+    "tcId": "TC_Popout_22",
+    "module": "review",
+    "description": "Behaviour after page refresh or reopening the document",
+    "steps": "1) Move and resize the view.\n2) Refresh the page or open another document and come back.",
+    "testData": "",
+    "expectedResult": "After a page refresh or reopening the document, the view should keep its last position and size or reset to default, as per the agreed behaviour.",
+    "order": 32
+  },
+  "TC_Popout_23": {
+    "tcId": "TC_Popout_23",
+    "module": "review",
+    "description": "Browser window resize",
+    "steps": "1) Pop out and place the view near the right edge.\n2) Make the browser window smaller.",
+    "testData": "",
+    "expectedResult": "When the browser window is resized, the view should adjust to stay within the visible window and not be lost off-screen.",
+    "order": 33
+  },
+  "TC_Popout_24": {
+    "tcId": "TC_Popout_24",
+    "module": "review",
+    "description": "Cross-browser check",
+    "steps": "1) Repeat move, resize and readability checks in Chrome, Edge, Firefox and Safari.",
+    "testData": "",
+    "expectedResult": "Move, resize and readability behaviour should be consistent across Chrome, Edge, Firefox and Safari.",
+    "order": 34
+  },
+  "TC_Popout_25": {
+    "tcId": "TC_Popout_25",
+    "module": "review",
+    "description": "Small screen / laptop resolution",
+    "steps": "1) Test on a smaller resolution (e.g. 1366x768).\n2) Pop out, move and resize.",
+    "testData": "",
+    "expectedResult": "The view should be usable and should not block key actions at smaller screen resolutions (e.g. 1366x768).",
+    "order": 35
+  }
+}
