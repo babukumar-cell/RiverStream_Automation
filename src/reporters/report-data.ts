@@ -313,6 +313,7 @@ export const MODULES: ModuleDef[] = [
   { key: 'poack-analytics', order: 15, name: 'PO-ACK Analytics', shortName: 'PO-ACK Analytics', icon: '📊', idPrefixes: ['POACK_ANALYTICS'], pathHints: ['po-ack-analytics'] },
   { key: 'plan-management', order: 16, name: 'Plan Management', shortName: 'Plan Management', icon: '🗂️', idPrefixes: ['PLAN'], pathHints: ['plan-management'] },
   { key: 'upgrade-plan', order: 17, name: 'Upgrade Plan', shortName: 'Upgrade Plan', icon: '⬆️', idPrefixes: ['UPGRADE'], pathHints: ['upgrade-plan'] },
+  { key: 'downgrade-plan', order: 18, name: 'Downgrade Plan', shortName: 'Downgrade Plan', icon: '⬇️', idPrefixes: ['DOWNGRADE'], pathHints: ['downgrade-plan'] },
 ];
 
 export const GENERAL_MODULE: ModuleDef = {
