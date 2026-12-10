@@ -854,8 +854,8 @@ export function renderElegantReport(run: ReportRun, outputHtmlPath: string = DEF
     /* Executive KPI Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 16px;
       margin-bottom: 26px;
     }
     .kpi-card {
@@ -885,6 +885,7 @@ export function renderElegantReport(run: ReportRun, outputHtmlPath: string = DEF
     .kpi-card.passed::before { background: #10b981; }
     .kpi-card.failed::before { background: #ef4444; }
     .kpi-card.flaky::before { background: #a855f7; }
+    .kpi-card.skipped::before { background: #f59e0b; }
     .kpi-card.rate::before { background: linear-gradient(90deg, #10b981, #06b6d4); }
 
     .kpi-title {
@@ -912,6 +913,7 @@ export function renderElegantReport(run: ReportRun, outputHtmlPath: string = DEF
     .kpi-card.passed .kpi-number { color: #34d399; text-shadow: 0 0 16px rgba(16, 185, 129, 0.4); }
     .kpi-card.failed .kpi-number { color: #f87171; text-shadow: 0 0 16px rgba(239, 68, 68, 0.4); }
     .kpi-card.flaky .kpi-number { color: #c084fc; text-shadow: 0 0 16px rgba(168, 85, 247, 0.4); }
+    .kpi-card.skipped .kpi-number { color: #fbbf24; text-shadow: 0 0 16px rgba(245, 158, 11, 0.4); }
     .kpi-card.rate .kpi-number { color: #38bdf8; }
 
     .kpi-subtext {
@@ -1824,6 +1826,9 @@ export function renderElegantReport(run: ReportRun, outputHtmlPath: string = DEF
       .kpi-card.flaky .kpi-number {
         color: #9333ea !important;
       }
+      .kpi-card.skipped .kpi-number {
+        color: #d97706 !important;
+      }
       .kpi-card.rate .kpi-number {
         color: #0284c7 !important;
       }
@@ -2136,6 +2141,17 @@ export function renderElegantReport(run: ReportRun, outputHtmlPath: string = DEF
           <span class="kpi-number">${flakyTests}</span>
         </div>
         <div class="kpi-subtext">${flakyTests === 0 ? 'No test needed a retry' : 'Failed first, passed on retry · Click to filter'}</div>
+      </div>
+
+      <div class="kpi-card skipped" data-filter="skipped" title="Click to filter skipped cases">
+        <div class="kpi-title">
+          <span>Skipped Cases</span>
+          <span style="color: #f59e0b; font-size: 16px;">⏭</span>
+        </div>
+        <div class="kpi-value-row">
+          <span class="kpi-number">${skippedTests}</span>
+        </div>
+        <div class="kpi-subtext">${skippedTests === 0 ? 'Every test was executed' : 'Not executed (manual, fixme or dependency) · Click to filter'}</div>
       </div>
 
       <div class="kpi-card rate" data-filter="all" title="Total Execution Duration">
