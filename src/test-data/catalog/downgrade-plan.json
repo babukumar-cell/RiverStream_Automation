@@ -1,0 +1,172 @@
+{
+  "TC_DOWNGRADE_001": {
+    "tcId": "TC_DOWNGRADE_001",
+    "module": "Downgrade Plan - Setup",
+    "description": "Verify that the Super Admin can find the Admin user's organization, its paid plan and its limits",
+    "preconditions": "Logged in as Super Admin.",
+    "steps": "1. Open Settings > Plan Management and note the users, documents and retention of Free Trial, Starter, Growth and Pro.\n2. Open Settings > Users, search the Admin user and open it.\n3. Note the Organization ID and open the organization page.",
+    "testData": "Admin user PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD (.env)",
+    "expectedResult": "The organization page shows its paid plan, Expires At, the documents used, the users used, the user limit and the retention days.",
+    "order": 1
+  },
+  "TC_DOWNGRADE_002": {
+    "tcId": "TC_DOWNGRADE_002",
+    "module": "Downgrade Plan - Super Admin",
+    "description": "Verify that the Super Admin can choose the organization from Settings > Organizations and sees the Downgrade button",
+    "preconditions": "Logged in as Super Admin. The organization of the Admin user (PLAN_ADMIN_EMAIL) is on a paid plan (Starter, Growth or Pro).",
+    "steps": "1. Open Settings > Organizations.\n2. Search the organization and open it.\n3. Open Bill History and note the rows.\n4. Look at the Subscription section.",
+    "testData": "Organization of the Admin user",
+    "expectedResult": "The organization page opens with its current paid plan and a Downgrade button.",
+    "order": 2
+  },
+  "TC_DOWNGRADE_003": {
+    "tcId": "TC_DOWNGRADE_003",
+    "module": "Downgrade Plan - Super Admin",
+    "description": "Verify that the Downgrade pop-up offers only the lower plans and Free",
+    "preconditions": "Logged in as Super Admin. The organization of the Admin user (PLAN_ADMIN_EMAIL) is on a paid plan (Starter, Growth or Pro).",
+    "steps": "1. Open the organization page.\n2. Click Downgrade.\n3. Check the plan cards of step 1 and take a screenshot.",
+    "testData": "Current plan e.g. Pro",
+    "expectedResult": "Step 1 of 3 offers only the paid plans below the current one, each with its price and limits (e.g. on Pro: Growth $449 / month and Starter $249 / month). The current plan and higher plans are not offered.",
+    "order": 3
+  },
+  "TC_DOWNGRADE_004": {
+    "tcId": "TC_DOWNGRADE_004",
+    "module": "Downgrade Plan - Warning (DN-3, DN-4)",
+    "description": "Verify that the warning lists exactly what is lost or capped for each lower paid plan",
+    "preconditions": "Logged in as Super Admin. The organization of the Admin user (PLAN_ADMIN_EMAIL) is on a paid plan (Starter, Growth or Pro).",
+    "steps": "1. Open the organization page and click Downgrade.\n2. Select each lower paid plan in turn.\n3. Read the warning and take a screenshot for each plan.",
+    "testData": "e.g. Growth > Starter",
+    "expectedResult": "Step 2 \"Moving from <current> to <target> lowers these limits\" lists each limit that drops with the current and new value, e.g. \"Users 10 → 5\", \"Documents 1,000 → 400 / month\", \"Retention 90 → 60 days (older files will be deleted)\". Limits that do not drop are not listed.",
+    "order": 4
+  },
+  "TC_DOWNGRADE_005": {
+    "tcId": "TC_DOWNGRADE_005",
+    "module": "Downgrade Plan - Plans offered",
+    "description": "Verify that Free Trial is not offered as a downgrade target",
+    "preconditions": "Logged in as Super Admin. The organization of the Admin user (PLAN_ADMIN_EMAIL) is on a paid plan (Starter, Growth or Pro).",
+    "steps": "1. Open the organization page and click Downgrade.\n2. Look at the plans offered in step 1 and take a screenshot.",
+    "testData": "Current plan e.g. Pro",
+    "expectedResult": "Free Trial is not offered anywhere in the pop-up (by design): only the lower paid plans are offered (e.g. on Pro: Growth and Starter).",
+    "order": 5
+  },
+  "TC_DOWNGRADE_006": {
+    "tcId": "TC_DOWNGRADE_006",
+    "module": "Downgrade Plan - Users to remove (DN-5)",
+    "description": "Verify that the downgrade cannot go on until enough users are selected for removal when users exceed the target limit",
+    "preconditions": "Logged in as Super Admin. The organization of the Admin user (PLAN_ADMIN_EMAIL) is on a paid plan (Starter, Growth or Pro). The test adds temporary AUTO_ users (reserved .example domain) until the users exceed the lowest lower plan by one, and deletes them at the end.",
+    "steps": "1. Add users to the organization until it has one more user than the target plan allows.\n2. Click Downgrade and select the lowest lower plan (e.g. Starter, 3 users).\n3. Continue past the warning.\n4. Select users to remove one by one, checking the next button after each.\n5. Close the pop-up without confirming.\n6. Delete the added users.",
+    "testData": "e.g. 4 users, target Starter (3 users): 1 user to remove",
+    "expectedResult": "After the warning the admin must select users to remove. The downgrade cannot go on until (users - target limit) users are selected; then it can. Nothing is scheduled and the added users are deleted.",
+    "order": 6
+  },
+  "TC_DOWNGRADE_007": {
+    "tcId": "TC_DOWNGRADE_007",
+    "module": "Downgrade Plan - Super Admin",
+    "description": "Verify that Cancel on the Downgrade pop-up closes it and changes nothing",
+    "preconditions": "Logged in as Super Admin. The organization of the Admin user (PLAN_ADMIN_EMAIL) is on a paid plan (Starter, Growth or Pro).",
+    "steps": "1. Open the organization page and click Downgrade.\n2. Select a lower plan and take a screenshot.\n3. Click Cancel and take a screenshot of the organization page.",
+    "testData": "-",
+    "expectedResult": "The pop-up closes. The plan is unchanged, no downgrade is scheduled and the Downgrade button is still offered.",
+    "order": 7
+  },
+  "TC_DOWNGRADE_008": {
+    "tcId": "TC_DOWNGRADE_008",
+    "module": "Downgrade Plan - Schedule (DN-1)",
+    "description": "Verify that the Super Admin can schedule a downgrade: the current plan stays active and the lower plan applies from the next billing cycle",
+    "preconditions": "Logged in as Super Admin. The organization of the Admin user (PLAN_ADMIN_EMAIL) is on a paid plan (Starter, Growth or Pro).",
+    "steps": "1. Open the organization page and click Downgrade.\n2. Select the plan just below the current one (DOWNGRADE_SA_TARGET to choose another).\n3. Go through the warning (and user selection if asked) and confirm.\n4. Take a screenshot of the downgrading details.",
+    "testData": "e.g. cycle 3 Jan - 2 Feb 2026, downgrade on 17 Jan",
+    "expectedResult": "Step 3 shows \"<current> → <target> on <end of term>, ... You keep <current> until then.\" and \"No refund for the rest of the current term.\" After Confirm the organization page shows \"Downgrading to <target> on <date>\", \"Your plan changes from <current> to <target> on <date> and then renews as <target>.\" and Cancel downgrade. The current plan and its limits stay active until the end of the cycle.",
+    "order": 8
+  },
+  "TC_DOWNGRADE_009": {
+    "tcId": "TC_DOWNGRADE_009",
+    "module": "Downgrade Plan - No refund (DN-2)",
+    "description": "Verify that no refund or credit is generated when the downgrade is scheduled",
+    "preconditions": "A downgrade is scheduled (TC_DOWNGRADE_008).",
+    "steps": "1. Open the organization page.\n2. Open Bill History and compare with the rows noted in TC_DOWNGRADE_002.",
+    "testData": "-",
+    "expectedResult": "No new Bill History row, no refund or credit row and no negative amount.",
+    "order": 9
+  },
+  "TC_DOWNGRADE_010": {
+    "tcId": "TC_DOWNGRADE_010",
+    "module": "Downgrade Plan - Keep downgrade (DN-8)",
+    "description": "Verify that Keep downgrade in the cancel prompt leaves the scheduled downgrade in place",
+    "preconditions": "A downgrade is scheduled (TC_DOWNGRADE_008).",
+    "steps": "1. Open the organization page.\n2. Click Cancel downgrade.\n3. In the prompt \"Keep <current plan>? It will continue to renew as before.\" click Keep downgrade.\n4. Reload the page.",
+    "testData": "-",
+    "expectedResult": "Cancel downgrade shows the prompt \"Keep <current plan>? It will continue to renew as before.\" with a confirm button and Keep downgrade. After Keep downgrade the prompt closes and the downgrade stays scheduled: \"Downgrading to <target> on <date>\", the banner and Cancel downgrade are still shown, also after a reload; the plan and Expires At are unchanged.",
+    "order": 10
+  },
+  "TC_DOWNGRADE_011": {
+    "tcId": "TC_DOWNGRADE_011",
+    "module": "Downgrade Plan - Cancel (DN-8)",
+    "description": "Verify that the Super Admin can cancel the scheduled downgrade and the current plan continues as normal",
+    "preconditions": "A downgrade is scheduled (TC_DOWNGRADE_008).",
+    "steps": "1. Open the organization page.\n2. Click Cancel downgrade.\n3. Confirm in the \"Keep <current plan>?\" prompt.\n4. Reload the page.",
+    "testData": "-",
+    "expectedResult": "\"Downgrading to ...\" is gone. The current plan continues with the same Expires At, and Downgrade is offered again.",
+    "order": 11
+  },
+  "TC_DOWNGRADE_012": {
+    "tcId": "TC_DOWNGRADE_012",
+    "module": "Downgrade Plan - Admin",
+    "description": "Verify that the Admin can log in and sees the current plan and the Downgrade option on the Billing page",
+    "preconditions": "Admin user (PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD in .env) of an organization on a paid plan.",
+    "steps": "1. Log in as the Admin user.\n2. Open Settings > Billing.",
+    "testData": "Admin user PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD (.env)",
+    "expectedResult": "Billing Overview shows the current paid plan with the Current Plan badge, \"Renews automatically on <date>\", no scheduled downgrade and a Downgrade button.",
+    "order": 12
+  },
+  "TC_DOWNGRADE_013": {
+    "tcId": "TC_DOWNGRADE_013",
+    "module": "Downgrade Plan - Admin",
+    "description": "Verify that the Admin can downgrade to a lower plan from the Billing page after the warning, picking users to remove when needed",
+    "preconditions": "Admin user (PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD in .env) of an organization on a paid plan.",
+    "steps": "1. On Billing click Downgrade.\n2. Select the plan just below the current one (DOWNGRADE_ADMIN_TARGET to choose another).\n3. Check the warning.\n4. Select users to remove if asked, then confirm.\n5. Take a screenshot of the downgrading details.",
+    "testData": "Admin user PLAN_ADMIN_EMAIL / PLAN_ADMIN_PASSWORD (.env)",
+    "expectedResult": "The warning lists the losses. The downgrade is scheduled: Billing shows the target plan and the effective date (start of the next cycle); the current plan stays active with the Current Plan badge.",
+    "order": 13
+  },
+  "TC_DOWNGRADE_014": {
+    "tcId": "TC_DOWNGRADE_014",
+    "module": "Downgrade Plan - Super Admin",
+    "description": "Verify that the Super Admin sees the Admin's scheduled downgrade and the organization keeps its plan and limits until the effective date",
+    "preconditions": "The Admin's downgrade is scheduled (TC_DOWNGRADE_013).",
+    "steps": "1. Log in as Super Admin.\n2. Open the organization page.",
+    "testData": "-",
+    "expectedResult": "The scheduled downgrade and its effective date are shown. Plan, document limit, user limit, retention and users are unchanged.",
+    "order": 14
+  },
+  "TC_DOWNGRADE_015": {
+    "tcId": "TC_DOWNGRADE_015",
+    "module": "Downgrade Plan - Cancel (DN-8)",
+    "description": "Verify that the Admin can cancel the scheduled downgrade from the Billing page and the original plan renews as usual",
+    "preconditions": "The Admin's downgrade is scheduled (TC_DOWNGRADE_013).",
+    "steps": "1. Log in as the Admin user and open Billing.\n2. Click Cancel downgrade.\n3. Confirm in the \"Keep <current plan>?\" prompt.",
+    "testData": "DOWNGRADE_KEEP_PENDING=true skips this case and leaves the downgrade scheduled",
+    "expectedResult": "The scheduled downgrade is gone. The plan is Active and \"Renews automatically on <same date>\".",
+    "order": 15
+  },
+  "TC_DOWNGRADE_016": {
+    "tcId": "TC_DOWNGRADE_016",
+    "module": "Downgrade Plan - Effective date",
+    "description": "Verify that on the effective date the target plan's limits are applied and the selected users are removed",
+    "preconditions": "A downgrade with users selected for removal is scheduled and the next billing cycle has started.",
+    "steps": "1. Open the organization page and Billing on/after the effective date.\n2. Try to log in as a removed user.",
+    "testData": "-",
+    "expectedResult": "The organization is on the target plan with its users, documents / month and retention limits. The selected users are removed.",
+    "order": 16
+  },
+  "TC_DOWNGRADE_017": {
+    "tcId": "TC_DOWNGRADE_017",
+    "module": "Downgrade Plan - Effective date (DN-7)",
+    "description": "Verify that on the effective date files older than the new retention period are deleted",
+    "preconditions": "Documents older than the target retention exist; the downgrade has taken effect.",
+    "steps": "1. Open the Documents list after the effective date.",
+    "testData": "e.g. Retention 60 → 30 days",
+    "expectedResult": "Files older than the new retention period are deleted; newer files remain.",
+    "order": 17
+  }
+}

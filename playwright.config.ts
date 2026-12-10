@@ -120,6 +120,21 @@ export default defineConfig({
       },
     },
     {
+      // Downgrade Plan (TC_DOWNGRADE_001-017): on the organization of the Admin user PLAN_ADMIN_EMAIL (on a paid plan;
+      // the Upgrade Plan suite leaves it on Pro) the Super Admin schedules a downgrade and cancels it, then the Admin
+      // downgrades from Billing; the last case cancels it again unless DOWNGRADE_KEEP_PENDING=true.
+      name: 'downgrade-plan',
+      dependencies: ['setup'],
+      testMatch: [/downgrade-plan[/\\][^/\\]+\.spec\.ts/],
+      use: {
+        ...devices['Desktop Chrome'],
+        channel: process.env.BROWSER_CHANNEL || undefined,
+        storageState: Config.adminStorageState,
+        viewport: { width: 1600, height: 900 },
+        video: { mode: 'on', size: { width: 1600, height: 900 } },
+      },
+    },
+    {
       // Smoke suite (TC_SMOKE_001-020, workbook 11_Smoke_Test.xlsx): one quick pass over every module as the Super Admin
       name: 'smoke',
       dependencies: ['setup'],
