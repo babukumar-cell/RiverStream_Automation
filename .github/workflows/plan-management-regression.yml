@@ -111,6 +111,7 @@ jobs:
           retention-days: 14
 
       - name: Deploy Playwright HTML Report to GitHub Pages
+        id: deploy_pages
         if: always()
         uses: peaceiris/actions-gh-pages@v4
         continue-on-error: true
@@ -120,6 +121,26 @@ jobs:
           # one folder per run: a later run (of any suite) does not replace this report
           destination_dir: runs/${{ github.run_id }}
           keep_files: true
+
+      - name: Wait for the HTML Report on GitHub Pages
+        # GitHub Pages needs 1-2 minutes to publish after the push: send the email once the report link opens
+        if: always() && steps.deploy_pages.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          REPORT_URL: https://babukumar-cell.github.io/RiverStream_Automation/runs/${{ github.run_id }}/
+        run: |
+          for i in $(seq 1 30); do
+            # cache-busting query, so a 404 seen while waiting is never cached for the link in the email
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$REPORT_URL?check=$(date +%s)")
+            if [ "$code" = "200" ]; then
+              echo "Report is live after about $(( (i - 1) * 10 ))s: $REPORT_URL"
+              exit 0
+            fi
+            echo "Attempt $i: HTTP $code, waiting 10s..."
+            sleep 10
+          done
+          echo "::warning::The report page was not live after 5 minutes; sending the email anyway: $REPORT_URL"
 
       - name: Send Plan Management Execution Email Report
         if: always()
