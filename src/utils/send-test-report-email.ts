@@ -303,7 +303,6 @@ export function buildEmailHtml(run: ReportRun, opts: { pdfFileName?: string; htm
   const { date, time, zone, dateShort } = formatRunTime(run.startTime);
   const targetUrl = process.env.BASE_URL || 'https://riverstream-qa.azurewebsites.net/';
   const { runUrl, reportWebUrl } = runLinks();
-  const suiteStatus = totals.failed > 0 || run.globalErrors.length > 0 ? 'FAILED' : 'PASSED';
 
   const kpis = [
     kpiCell('Total', totals.total, 'Executed', '#0f172a', '#f8fafc', '#e2e8f0'),
@@ -355,7 +354,6 @@ export function buildEmailHtml(run: ReportRun, opts: { pdfFileName?: string; htm
       <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
         ${row('Target', `<a href="${escapeHtml(targetUrl)}" style="color: #2563eb;">${escapeHtml(targetUrl)}</a>`)}
         ${row('Environment', 'QA - Riverstone Org')}
-        ${row('Status', `<strong style="color: ${suiteStatus === 'PASSED' ? COLORS.pass : COLORS.fail};">${suiteStatus}</strong>`)}
         ${row('Results', `${totals.total} total · <span style="color: ${COLORS.pass};">${totals.passed} passed</span> · <span style="color: ${totals.failed ? COLORS.fail : COLORS.muted};">${totals.failed} failed</span>`)}
         ${row('Pass Rate', `${rate}%`)}
         ${row('Execution Time', runTime)}
