@@ -112,6 +112,7 @@ function renderModuleTable(run: ReportRun, totals: StatusCounts, overallRate: nu
           <td style="padding: 9px 12px; text-align: center;">${m.total}</td>
           <td style="padding: 9px 12px; text-align: center;">${countCell(m.passed, COLORS.pass)}</td>
           <td style="padding: 9px 12px; text-align: center;">${countCell(m.failed, COLORS.fail)}</td>
+          <td style="padding: 9px 12px; text-align: center;">${countCell(m.skipped, COLORS.skip)}</td>
           <td style="padding: 9px 12px; text-align: center; color: ${rateColor}; font-weight: 600;">${m.passRate}%</td>
           <td style="padding: 9px 12px; text-align: center; color: #4b5563;">${formatDuration(m.durationMs)}</td>
         </tr>`;
@@ -124,7 +125,7 @@ function renderModuleTable(run: ReportRun, totals: StatusCounts, overallRate: nu
       <table style="width: 100%; border-collapse: collapse; border: 1px solid #e5e7eb;">
         <thead>
           <tr style="background-color: ${COLORS.navy}; color: #ffffff; font-size: 12px;">
-            ${th('Module', 'left')}${th('Total')}${th('Passed')}${th('Failed')}${th('Pass Rate')}${th('Duration')}
+            ${th('Module', 'left')}${th('Total')}${th('Passed')}${th('Failed')}${th('Skipped')}${th('Pass Rate')}${th('Duration')}
           </tr>
         </thead>
         <tbody>
@@ -134,6 +135,7 @@ function renderModuleTable(run: ReportRun, totals: StatusCounts, overallRate: nu
             <td style="padding: 10px 12px; text-align: center;">${totals.total}</td>
             <td style="padding: 10px 12px; text-align: center; color: ${COLORS.pass};">${totals.passed}</td>
             <td style="padding: 10px 12px; text-align: center; color: ${totals.failed ? COLORS.fail : COLORS.muted};">${totals.failed}</td>
+            <td style="padding: 10px 12px; text-align: center; color: ${totals.skipped ? COLORS.skip : COLORS.muted};">${totals.skipped}</td>
             <td style="padding: 10px 12px; text-align: center; color: ${overallRate >= 90 ? COLORS.pass : COLORS.fail};">${overallRate}%</td>
             <td style="padding: 10px 12px; text-align: center;">${runTime}</td>
           </tr>
@@ -308,6 +310,7 @@ export function buildEmailHtml(run: ReportRun, opts: { pdfFileName?: string; htm
     kpiCell('Total', totals.total, 'Executed', '#0f172a', '#f8fafc', '#e2e8f0'),
     kpiCell('Passed', totals.passed, 'Success', COLORS.pass, '#f0fdf4', '#bbf7d0'),
     kpiCell('Failed', totals.failed, totals.failed ? 'Review' : 'None', totals.failed ? COLORS.fail : COLORS.muted, totals.failed ? '#fef2f2' : '#f8fafc', totals.failed ? '#fecaca' : '#e2e8f0'),
+    kpiCell('Skipped', totals.skipped, totals.skipped ? 'Not executed' : 'None', totals.skipped ? COLORS.skip : COLORS.muted, totals.skipped ? '#fffbeb' : '#f8fafc', totals.skipped ? '#fde68a' : '#e2e8f0'),
     kpiCell('Pass Rate', `${rate}%`, runTime, rate >= 90 ? COLORS.pass : COLORS.fail, rate >= 90 ? '#f0fdf4' : '#fef2f2', rate >= 90 ? '#bbf7d0' : '#fecaca'),
   ].join('');
 
@@ -354,7 +357,7 @@ export function buildEmailHtml(run: ReportRun, opts: { pdfFileName?: string; htm
       <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
         ${row('Target', `<a href="${escapeHtml(targetUrl)}" style="color: #2563eb;">${escapeHtml(targetUrl)}</a>`)}
         ${row('Environment', 'QA - Riverstone Org')}
-        ${row('Results', `${totals.total} total · <span style="color: ${COLORS.pass};">${totals.passed} passed</span> · <span style="color: ${totals.failed ? COLORS.fail : COLORS.muted};">${totals.failed} failed</span>`)}
+        ${row('Results', `${totals.total} total · <span style="color: ${COLORS.pass};">${totals.passed} passed</span> · <span style="color: ${totals.failed ? COLORS.fail : COLORS.muted};">${totals.failed} failed</span> · <span style="color: ${totals.skipped ? COLORS.skip : COLORS.muted};">${totals.skipped} skipped</span>`)}
         ${row('Pass Rate', `${rate}%`)}
         ${row('Execution Time', runTime)}
         ${row('Modules', String(summariseModules(run.cases).length))}
